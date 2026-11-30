@@ -52,3 +52,8 @@ date,horodatage_consultation_utc,instrument,ticker,grandeur,valeur,devise,source
 2026-11-30,2026-11-30T13:12:38Z,etf,IWDA,cloture,127.20,EUR,IBKR (contract_id 100292038 AEB barre quotidienne séance du 2026-11-27),IBKR get_price_history contract_id=100292038 exchange=AEB step=ONE_DAY,clôture de la séance du 2026-11-27 (recoupe le prior_close)
 2026-11-30,2026-11-30T16:10:49Z,etf,IWDA,dernier,128.69,EUR,IBKR (contract_id 100292038 AEB snapshot différé dernier cours 2026-11-30 15:55 UTC),IBKR get_price_snapshot contract_id=100292038 exchange=AEB,valorisation
 2026-11-30,2026-11-30T16:10:49Z,etf,IWDA,cloture_precedente,127.20,EUR,IBKR (contract_id 100292038 AEB snapshot prior_close),IBKR get_price_snapshot contract_id=100292038 exchange=AEB,recoupement
+2026-11-30,2026-11-30T19:09:24Z,etf,IWDA,dernier_cours,128.845,EUR,IBKR (contract_id 100292038 AEB snapshot différé horodaté 2026-11-30 18:53:58 UTC),IBKR get_price_snapshot contract_id=100292038 exchange=AEB,marque de la position à la fenêtre 19h08
+2026-11-30,2026-11-30T19:09:24Z,etf,IWDA,cloture_precedente,127.20,EUR,IBKR (contract_id 100292038 AEB snapshot prior_close),IBKR get_price_snapshot contract_id=100292038 exchange=AEB,recoupement
+2026-11-30,2026-11-30T19:09:24Z,etf,IWDA,ouverture,128.74,EUR,IBKR (contract_id 100292038 AEB snapshot séance du 2026-11-30),IBKR get_price_snapshot contract_id=100292038 exchange=AEB,contexte
+2026-11-30,2026-11-30T19:09:24Z,etf,IWDA,haut,129.15,EUR,IBKR (contract_id 100292038 AEB snapshot séance du 2026-11-30),IBKR get_price_snapshot contract_id=100292038 exchange=AEB,contexte
+2026-11-30,2026-11-30T19:09:24Z,etf,IWDA,bas,127.98,EUR,IBKR (contract_id 100292038 AEB snapshot séance du 2026-11-30),IBKR get_price_snapshot contract_id=100292038 exchange=AEB,contexte
