@@ -1,1 +1,51 @@
 date,horodatage_utc,ticker,rang,raison
+2026-12-02,2026-12-02T22:08:30Z,WMT,1,"Recul de -4.3 % sur 5 séances (clôtures IBKR 24/11→02/12) et rotation vers les défensives le 02/12 (Dow +0,6 %, 7e hausse d'affilée, Company Chronicle 02/12) : rebond relatif attendu."
+2026-12-02,2026-12-02T22:08:30Z,KO,2,"Défensive en retard (-3.1 % sur 5 séances, IBKR) dans un marché qui privilégie les valeurs défensives et un 10 ans à 5,08 % (Company Chronicle 02/12)."
+2026-12-02,2026-12-02T22:08:30Z,JNJ,3,Recul de -3.2 % sur 5 séances (IBKR) ; santé défensive favorisée par la rotation hors des semi-conducteurs observée le 02/12 (Company Chronicle).
+2026-12-02,2026-12-02T22:08:30Z,ABBV,4,"Plus forte baisse de l'univers sur 5 séances (-4.7 %, IBKR) : pari de retour à la moyenne sur une défensive."
+2026-12-02,2026-12-02T22:08:30Z,PEP,5,"Défensive restée à l'écart du rebond des semaines passées (-0.9 % sur 5 séances, IBKR), profil favorable si la rotation du 02/12 se poursuit."
+2026-12-02,2026-12-02T22:08:30Z,PG,6,
+2026-12-02,2026-12-02T22:08:30Z,PM,7,
+2026-12-02,2026-12-02T22:08:30Z,LLY,8,
+2026-12-02,2026-12-02T22:08:30Z,COST,9,
+2026-12-02,2026-12-02T22:08:30Z,MRK,10,
+2026-12-02,2026-12-02T22:08:30Z,BAC,11,
+2026-12-02,2026-12-02T22:08:30Z,XOM,12,
+2026-12-02,2026-12-02T22:08:30Z,CVX,13,
+2026-12-02,2026-12-02T22:08:30Z,WFC,14,
+2026-12-02,2026-12-02T22:08:30Z,AAPL,15,
+2026-12-02,2026-12-02T22:08:30Z,MSFT,16,
+2026-12-02,2026-12-02T22:08:30Z,HD,17,
+2026-12-02,2026-12-02T22:08:30Z,LIN,18,
+2026-12-02,2026-12-02T22:08:30Z,MA,19,
+2026-12-02,2026-12-02T22:08:30Z,BRK.B,20,
+2026-12-02,2026-12-02T22:08:30Z,JPM,21,
+2026-12-02,2026-12-02T22:08:30Z,UNH,22,
+2026-12-02,2026-12-02T22:08:30Z,MS,23,
+2026-12-02,2026-12-02T22:08:30Z,C,24,
+2026-12-02,2026-12-02T22:08:30Z,NFLX,25,
+2026-12-02,2026-12-02T22:08:30Z,AXP,26,
+2026-12-02,2026-12-02T22:08:30Z,GS,27,
+2026-12-02,2026-12-02T22:08:30Z,NVDA,28,
+2026-12-02,2026-12-02T22:08:30Z,ORCL,29,
+2026-12-02,2026-12-02T22:08:30Z,V,30,
+2026-12-02,2026-12-02T22:08:30Z,RTX,31,
+2026-12-02,2026-12-02T22:08:30Z,AMZN,32,
+2026-12-02,2026-12-02T22:08:30Z,GE,33,
+2026-12-02,2026-12-02T22:08:30Z,GOOGL,34,
+2026-12-02,2026-12-02T22:08:30Z,CSCO,35,
+2026-12-02,2026-12-02T22:08:30Z,CAT,36,
+2026-12-02,2026-12-02T22:08:30Z,LRCX,37,
+2026-12-02,2026-12-02T22:08:30Z,IBM,38,
+2026-12-02,2026-12-02T22:08:30Z,AMAT,39,
+2026-12-02,2026-12-02T22:08:30Z,TSLA,40,
+2026-12-02,2026-12-02T22:08:30Z,META,41,
+2026-12-02,2026-12-02T22:08:30Z,INTC,42,
+2026-12-02,2026-12-02T22:08:30Z,AMD,43,
+2026-12-02,2026-12-02T22:08:30Z,KLAC,44,
+2026-12-02,2026-12-02T22:08:30Z,TXN,45,
+2026-12-02,2026-12-02T22:08:30Z,GEV,46,"+13.7 % sur 5 séances (IBKR) : valeur liée au thème IA très étendue, exposée à la prise de bénéfices après la fin de la hausse des semi-conducteurs le 02/12 (Le Private Banker)."
+2026-12-02,2026-12-02T22:08:30Z,AVGO,47,"+13.0 % sur 5 séances (IBKR) ; semi-conducteurs en repli de 2,6 % le 02/12 après l'aveu de Huang sur la Chine et la prévision décevante de Marvell (Le Private Banker 02/12)."
+2026-12-02,2026-12-02T22:08:30Z,PLTR,48,"+14.1 % sur 5 séances (IBKR) et repli de 0,5 % après la clôture (dernier cours IBKR 182,87 contre 183,84) : valorisation tendue face à un 10 ans à 5,08 %."
+2026-12-02,2026-12-02T22:08:30Z,MU,49,+14.2 % sur 5 séances (IBKR) malgré un secteur chahuté ; risque de prise de bénéfices après la fin de la hausse de trois jours des semi-conducteurs (Le Private Banker 02/12).
+2026-12-02,2026-12-02T22:08:30Z,ANET,50,"Plus forte hausse de l'univers sur 5 séances (+18.0 %, IBKR) et repli après la clôture (198,08 contre 198,88) : premier candidat au retour à la moyenne."
