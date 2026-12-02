@@ -5,4 +5,5 @@ date,ticker,id_position,instrument,sens,place,devise,quantite,multiplicateur,cou
 2026-11-28,IWDA,IWDA|comptant,etf,long,Euronext Amsterdam,EUR,961.0,1.0,127.2,2026-11-27,,122239.2,122239.2,100.0,119839.0,2400.2,indiciel
 2026-11-29,IWDA,IWDA|comptant,etf,long,Euronext Amsterdam,EUR,961.0,1.0,127.2,2026-11-27,,122239.2,122239.2,100.0,119839.0,2400.2,indiciel
 2026-11-30,IWDA,IWDA|comptant,etf,long,Euronext Amsterdam,EUR,961.0,1.0,128.7,2026-11-30,,123680.7,123680.7,100.0,119839.0,3841.7,indiciel
-2026-12-01,IWDA,IWDA|comptant,etf,long,Euronext Amsterdam,EUR,961.0,1.0,129.99,2026-12-01,,124920.39,124920.39,100.0,119839.0,5081.39,indiciel
+2026-12-01,IWDA,IWDA|comptant,etf,long,Euronext Amsterdam,EUR,961.0,1.0,129.975,2026-12-01,,124905.97,124905.97,100.0,119839.0,5066.97,indiciel
+2026-12-02,IWDA,IWDA|comptant,etf,long,Euronext Amsterdam,EUR,961.0,1.0,130.52,2026-12-02,,125429.72,125429.72,100.0,119839.0,5590.72,indiciel
