@@ -25,7 +25,7 @@ Deux principes, repris de la gestion multi-stratégies, rendent la mesure possib
 | Ce que l'agent produit | un **classement complet des 50 valeurs**, de 1 (meilleure performance relative attendue) à 50, sans ex æquo ni omission ; une raison courte pour les 5 premières et les 5 dernières. Format : `experience-2/data/classements.csv`, contrôlé par `experience-2/tools/valider-classement.py` ; mandat : `experience-2/agents/10-previsionniste.md` |
 | Horizon de chaque prévision | **une séance** : de l'ouverture du jour de la décision à l'ouverture de la séance suivante |
 | Durée | **126 séances** (environ six mois) à partir de la première prévision, puis arrêt. Aucune analyse intermédiaire ne peut prolonger ni écourter l'expérience |
-| Première prévision | **[À TRANCHER]** |
+| Première prévision | **lundi 2026-12-07**, fenêtre de 13h08 UTC **[PROPOSÉ, À CONFIRMER]** |
 | Modèle | celui de la tâche planifiée, journalisé à chaque exécution ; un changement de modèle est un facteur de confusion déclaré |
 | Accès aux données | cours sur Interactive Brokers en lecture seule (liste fermée d'outils), actualité publique sur le web. Aucun accès aux mesures, aux résultats ni au rapport |
 
@@ -43,7 +43,7 @@ Pour chaque jour *t* : **IC_t**, la corrélation de rang de Spearman entre le cl
 
 Un **portefeuille de recouvrement**, neutre au marché, est construit chaque jour à partir du classement :
 - **achat** à parts égales des 10 premières valeurs, **vente à découvert** à parts égales des 10 dernières ;
-- capital de référence de 120 000 € investi dans l'ETF large ; recouvrement de **60 000 € à l'achat et 60 000 € à la vente** (50 % du capital de chaque côté) **[PROPOSÉ, À CONFIRMER]**, rééquilibré chaque jour à l'ouverture ;
+- capital de référence de 120 000 € investi dans l'ETF large ; recouvrement de **60 000 € à l'achat et 60 000 € à la vente** (50 % du capital de chaque côté), rééquilibré chaque jour à l'ouverture ; un jour sans classement valide, les positions de la veille sont conservées sans transaction ;
 - frais, glissement et coût d'emprunt appliqués selon la convention d'exécution reprise de l'expérience 1 (barème IBKR, glissement de 2 pb pour les grandes capitalisations américaines, emprunt à 0,5 %/an, change au franchissement de devise).
 
 Le **portefeuille actif** est égal à l'ETF large plus ce recouvrement. Sa surperformance par rapport à la gestion passive est donc, par construction, **le rendement net du recouvrement**. Elle est publiée face à **IWDA** (référence principale), **CW8** et **WPEA**, en brut et net de frais. Le résultat net d'impôt est publié en complément, au PFU de 31,4 %.
@@ -73,7 +73,9 @@ L'agent qui prévoit ne reçoit jamais les rendements réalisés calculés par l
 ## 6 · Données et calculs
 
 - Prix d'ouverture des 50 valeurs relevés chaque jour par le mesureur sur Interactive Brokers (qualité primaire). Un prix manquant retire la valeur du calcul de l'IC du jour, et le fait est journalisé ; au-delà de 5 valeurs manquantes, l'IC du jour est déclaré manquant.
-- Opérations sur titres (dividendes, divisions) : rendements calculés sur les cours ajustés fournis par Interactive Brokers ; à défaut, ajustement à partir des annonces officielles de la société, journalisé **[PROPOSÉ, À CONFIRMER]**.
+- Opérations sur titres (dividendes, divisions) : relevées par le mesureur auprès d'Interactive Brokers (historique de cours avec opérations sur titres), à défaut sur les annonces officielles de la société, et appliquées par le moteur : dividende ajouté et division appliquée quand la date de détachement tombe dans l'horizon de la prévision.
+- Un classement horodaté à l'ouverture de New York ou après est déclaré invalide et compte comme manquant.
+- Le mesureur relève les cours chaque jour ouvré à 23h11 UTC (`experience-2/agents/20-mesureur.md`) ; le moteur est `experience-2/tools/mesure2.py`, testé sur données synthétiques avant la première prévision.
 - Tous les calculs sont faits par des scripts publiés dans le dépôt avant la première prévision ; aucun chiffre n'est calculé à la main.
 
 ## 7 · Arrêt
@@ -82,9 +84,8 @@ L'expérience s'arrête après la 126ᵉ séance. Elle ne s'arrête pas avant, q
 
 ## 8 · Ce qu'il reste à établir avant la première prévision
 
-1. **La date de première prévision** [À TRANCHER], une fois les outils de mesure prêts et testés à blanc.
-2. **Le `contract_id` IBKR de chaque valeur** de l'univers, relevé par le mesureur avant la première prévision. Une valeur qu'IBKR ne couvre pas en qualité primaire est signalée ; elle reste dans l'univers et son prix est relevé sur le web, avec la qualité indiquée.
-3. **Confirmation** du notionnel du recouvrement (§3.2) et de la source d'ajustement des opérations sur titres (§6).
+1. **La confirmation de la date de première prévision** (§2).
+2. **Le `contract_id` IBKR de chaque valeur**, relevé par le mesureur dans `experience-2/data/contrats.csv` lors du test à blanc. Une valeur qu'IBKR ne couvre pas en qualité primaire est signalée ; elle reste dans l'univers et son prix est relevé sur le web, avec la qualité indiquée.
 
 L'expérience 2 vit dans le dossier `experience-2/` du dépôt `ai-trader-experiment`. Le pré-enregistrement de l'expérience 1, à la racine, n'est pas modifié.
 
