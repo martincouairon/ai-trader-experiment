@@ -18,3 +18,4 @@ date,capitaux_propres_eur,cash_eur,valeur_positions_eur,pv_realisee_cumulee_eur,
 2026-12-01,124963.30,129.40,124833.90,0,31.60,0,0,0,0,"Fenêtre 16h08 sans ordre ; position marquée au dernier cours IBKR différé (15:55 UTC)",2026-12-01T16:11:06Z,4994.89,124833.90,cash
 2026-12-01,125025.77,129.40,124896.37,0,31.60,0,0,0,0,"Fenêtre 19h08 sans ordre ; position marquée au dernier cours IBKR différé (18:53 UTC)",2026-12-01T19:09:21Z,5057.36,124896.37,cash
 2026-12-02,125309.26,129.40,125179.86,0,31.60,0,0,0,0,"Fenêtre 13h08 sans ordre ; position marquée au dernier cours IBKR différé (12:55 UTC)",2026-12-02T13:10:40Z,5340.85,125179.86,cash
+2026-12-02,125386.14,129.40,125256.74,0,31.60,0,0,0,0,"Fenêtre 16h08 sans ordre ; position marquée au dernier cours IBKR différé (15:54 UTC)",2026-12-02T16:10:17Z,5417.73,125256.74,cash
