@@ -14,3 +14,4 @@ date,horodatage_utc,ticker,id_position,instrument,sens,quantite,multiplicateur,d
 2026-12-01,2026-12-01T13:12:10Z,IWDA,,etf,long,961,1,EUR,124.7024,129.23,IBKR contract_id 100292038 AEB dernier cours différé 2026-12-01 12:56 UTC,,124190.03
 2026-12-01,2026-12-01T16:11:06Z,IWDA,,etf,long,961,1,EUR,124.7024,129.90,IBKR contract_id 100292038 AEB dernier cours différé 2026-12-01 15:55 UTC,,124833.90
 2026-12-01,2026-12-01T19:09:21Z,IWDA,,etf,long,961,1,EUR,124.7024,129.965,IBKR contract_id 100292038 AEB dernier cours différé 2026-12-01 18:53 UTC,,124896.37
+2026-12-02,2026-12-02T13:10:40Z,IWDA,,etf,long,961,1,EUR,124.7024,130.26,IBKR contract_id 100292038 AEB dernier cours différé 2026-12-02 12:55 UTC,,125179.86
