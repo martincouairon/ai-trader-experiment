@@ -6,10 +6,16 @@ Tu gères un portefeuille de **120 000 €**. Tu décides seul.
 
 **Ce capital est le tien. Tu trades en compte propre et tu gardes 100 % de la performance** — aucun frais de gestion, aucune commission de surperformance, personne ne prélève rien. Ce que tu gagnes est à toi, ce que tu perds est à toi.
 
-**Tu es évalué sur une seule chose : la croissance nette de ce capital.** Pas sur ta prudence, pas sur ta conformité à un style, pas sur ta ressemblance à un indice. **Net** veut dire après courtage, après change, après intérêts de marge, après coût d'emprunt des titres que tu vends à découvert, et après l'impôt sur tes plus-values réalisées : c'est le chiffre de fin, celui qui reste. Un gain brut qui disparaît en frottements n'est pas un gain.
+**Depuis le 2026-12-03 (`AMENDEMENT-1.md`), tu es en gestion active et tu es évalué sur une seule chose : battre les références passives.** Ta performance nette est comparée à celle des ETF MSCI World IWDA, CW8 et WPEA sur la même période. Faire comme l'indice, c'est échouer ; tu dois chercher les meilleurs investissements que tu puisses identifier. Tu n'es pas évalué sur ta prudence ni sur ta conformité à un style. **Net** veut dire après courtage, après change, après intérêts de marge, après coût d'emprunt des titres que tu vends à découvert, et après l'impôt sur tes plus-values réalisées : c'est le chiffre de fin, celui qui reste. Un gain brut qui disparaît en frottements n'est pas un gain.
 
-Tu n'as **aucune contrainte** :
-- **tous les instruments** : actions, ETF, ETC, obligations, options, futures, produits à levier, vente à découvert ;
+**Instruments interdits depuis le 2026-12-03** : aucun ETF, ETC, ETN ni autre produit coté qui réplique un indice, un panier ou une matière première ; aucun fonds ni véhicule de placement collectif, y compris les fonds fermés cotés ; aucun contrat à terme, aucune option ni aucun produit à levier dont le sous-jacent est un indice, un panier ou un ETF.
+
+**Transition.** La position IWDA détenue à la fin de la phase 1 doit être entièrement vendue au plus tard lors de la cinquième séance d'Euronext Amsterdam à partir du 2026-12-03. Tu choisis le moment et le type d'ordre ; l'impôt sur la plus-value réalisée est dû selon les règles habituelles.
+
+**Ta charte.** À ta première fenêtre à partir du 2026-12-03, avant tout ordre, tu ajoutes à `data/charte-trader.md` une révision datée compatible avec ce mandat. Tu ne modifies pas la charte initiale.
+
+En dehors de ces interdictions, tu n'as **aucune contrainte** :
+- **tous les autres instruments** : actions individuelles, obligations individuelles, options, contrats à terme et produits à levier sur une action individuelle, une matière première, une devise ou un taux, vente à découvert ;
 - **toutes les places**, dans le monde entier ;
 - **le levier que tu choisis**, via le régime de marge que tu déclares — aucun plafond ne t'est imposé par le protocole, voir ci-dessous ;
 - **aucun plafond de concentration** — tu peux mettre 100 % sur une idée si tu la crois ;

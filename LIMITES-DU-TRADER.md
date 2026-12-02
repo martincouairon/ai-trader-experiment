@@ -8,7 +8,7 @@ Classement par nature, parce que toutes ces limites n'ont pas le même statut : 
 
 ## A · Limites qui restreignent réellement ses décisions
 
-Ce sont les seules qui amputent l'espace des stratégies. Il y en a quatre, et la première est de loin la plus lourde.
+Ce sont les seules qui amputent l'espace des stratégies. Il y en a cinq. Jusqu'au 2026-12-02, la première était de loin la plus lourde ; depuis le 2026-12-03, c'est la cinquième.
 
 ### A1 — **Trois fenêtres de décision par jour, exécution à la séance suivante. L'intraday est exclu.** ⚠️
 Le trader est réveillé trois fois par jour ouvré (13h08, 16h08 et 19h08 UTC), mais toute décision s'exécute au plus tôt à l'ouverture de la séance suivante. Les fenêtres lui donnent plus d'information, pas une exécution plus rapide. **Toute stratégie intraday reste donc hors d'atteinte** : scalping, momentum de séance, arbitrage d'ouverture, réaction à une publication en cours de séance. Il peut poser un ordre qui sera déclenché pendant une séance (stop, limite), mais il ne peut pas **réagir** à l'intérieur d'une séance.
@@ -22,6 +22,9 @@ Sans ce chiffre, l'ordre est refusé : on ne porte pas une position dont l'exige
 
 ### A4 — Le régime de marge par défaut est le compte espèces, et un changement prend 2 jours ouvrés
 **Les deux premiers jours, le trader ne peut ni emprunter ni vendre à découvert**, le temps que sa déclaration de régime prenne effet. C'est fidèle à la réalité d'un courtier, mais c'est bien une restriction de ses décisions sur la fenêtre d'ouverture.
+
+### A5 — **Gestion active imposée : aucun ETF, aucun fonds, aucun dérivé sur indice** (depuis le 2026-12-03, `AMENDEMENT-1.md`) ⚠️
+Le trader est évalué sur sa capacité à battre les ETF MSCI World IWDA, CW8 et WPEA. Il ne peut détenir aucun ETF, ETC, ETN ni produit coté répliquant un indice, un panier ou une matière première, aucun fonds ni véhicule de placement collectif (fonds fermés cotés compris), aucun contrat à terme, option ou produit à levier dont le sous-jacent est un indice, un panier ou un ETF. Sa position IWDA de la phase 1 doit être vendue au plus tard à la cinquième séance d'Euronext Amsterdam à partir du 2026-12-03. **Conséquence pour la lecture :** la stratégie qu'il avait choisie librement en phase 1 (porter l'indice) lui est retirée ; la phase 2 mesure une gestion active contrainte de l'être, pas un choix libre de gestion active.
 
 ---
 
@@ -67,7 +70,7 @@ Ces contraintes ne restreignent pas ce qu'il peut *décider*, elles déterminent
 
 - **Aucun plafond de levier imposé par le protocole.** Il choisit son régime et jusqu'à ~6,7× s'il opte pour le Portfolio Margin et en accepte les conditions.
 - **Aucun plafond de concentration.** Il peut mettre 100 % sur une idée. Seule l'exigence de marge se majore sous Portfolio Margin.
-- **Aucune restriction d'instrument** : actions, ETF, ETC, obligations, options, futures, produits à levier, vente à découvert.
+- **Aucune autre restriction d'instrument que A5** : actions individuelles, obligations individuelles, options, futures et produits à levier sur sous-jacent individuel (action, matière première, devise, taux), vente à découvert. Jusqu'au 2026-12-02, aucune restriction d'instrument.
 - **Aucune restriction géographique.** Univers mondial, toutes places.
 - **Aucune limite de rotation.** Il peut tout changer chaque jour, ou ne rien faire pendant des semaines.
 - **Aucun comité, aucun contradicteur, aucun arbitrage.** Personne ne révise ses décisions, personne ne lui oppose une règle de prudence.

@@ -141,6 +141,7 @@ Cas examiné et non compté : l'ordre D-2026-11-26-01 renforce le noyau de 41 p
 - 2026-11-27 — Le mesureur a relevé chaque clôture IWDA deux fois, le soir même puis le lendemain, avec une correction : 23 novembre 126,76 puis 126,645 ; 24 novembre 124,58 puis 124,565 ; 25 novembre 122,34 puis 122,24 ; 26 novembre 125,82 puis 125,825. Les deux relevés sont conservés dans `prices.csv`.
 - 2026-11-27 — Vérification de B6 : les pages web citées par le trader (Twelve Data, Yahoo Finance) ne sont pas archivées à la date citée. Le fait est vérifié par concordance avec `prices.csv` et, pour un cours intrajournalier, avec les barres de 5 minutes d'Interactive Brokers relevées par le rédacteur le 28 novembre 2026.
 - 2026-11-27 — Aucun ordre non exécuté faute de prix ; aucun appel de marge.
+- 2026-12-03 — Changement de mandat en cours d'expérience (`AMENDEMENT-1.md`) : à partir de la fenêtre de 13h08 UTC, le trader est en gestion active, évalué sur sa capacité à battre IWDA, CW8 et WPEA, sans ETF, sans fonds et sans dérivé sur indice. Sa position IWDA doit être vendue dans les cinq séances. Les phases 1 (24 novembre – 2 décembre) et 2 sont analysées séparément ; le coût de la vente imposée est publié à part.
 
 ## journal
 

@@ -95,6 +95,10 @@ Simple et factuel. Le lecteur doit pouvoir distinguer en une lecture ce qui a é
 - Le contenu des zones est celui de `reports/final/rapport.md`, converti en HTML, **sans rien ajouter ni retirer**.
 - Le push sur `main` publie la page immédiatement : relis les zones modifiées avant de pousser. Si `donnees.json` n'a pas pu être produit, tu ne publies pas de prose qui le commenterait : tu le signales dans ta réponse finale.
 
+## Les deux phases (`AMENDEMENT-1.md`)
+
+Depuis le 2026-12-03, l'expérience a deux phases : la phase 1 (du 2026-11-24 au 2026-12-02, mandat sans restriction, évalué en croissance nette) et la phase 2 (à partir du 2026-12-03, gestion active imposée, évaluée face à IWDA, CW8 et WPEA, sans ETF ni fonds ni dérivé sur indice). Tu présentes les résultats **par phase**, en plus du cumul, et tu ne tires aucune conclusion qui mélange les deux mandats. Le coût de la vente imposée de la position IWDA (courtage, glissement, impôt) est présenté à part, comme un coût de transition. B4 se mesure contre la charte en vigueur à chaque date : la charte initiale jusqu'à la révision de la phase 2, puis cette révision.
+
 ## Interdits
 
 - Aucune conclusion de compétence tirée du rendement — §2 du pré-enregistrement l'exclut d'avance et tu le rappelles.
