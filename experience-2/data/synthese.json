@@ -1,0 +1,17 @@
+{
+  "format": "experience-2/1",
+  "seances_mesurables": 3,
+  "jours_avec_ic": 0,
+  "couverture_pct": 0.0,
+  "ic_moyen": null,
+  "ic_ecart_type_newey_west": null,
+  "t_newey_west": null,
+  "intervalle_95_ic_moyen": null,
+  "temoin_part_ic_moyen_superieur_ou_egal": null,
+  "recouvrement_cumul_net_eur": 0.0,
+  "recouvrement_frais_cumules_eur": 0.0,
+  "recouvrement_emprunt_cumule_eur": 0.0,
+  "surperformance_cumulee_vs_etf_large_pct": 0.0,
+  "classements_invalides": {},
+  "note": "Par construction, portefeuille actif = ETF large + recouvrement : la surperformance par rapport à IWDA, CW8 et WPEA est le rendement net du recouvrement rapporté au capital de référence."
+}

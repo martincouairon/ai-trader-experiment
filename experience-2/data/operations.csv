@@ -1,1 +1,5 @@
 date_ex,ticker,type,montant,ratio,devise,source,releve_utc
+2026-12-02,NVDA,dividende,0.25,,USD,IBKR get_price_history corp_actions,2026-12-02T21:58:51Z
+2026-12-01,KO,dividende,0.53,,USD,IBKR get_price_history corp_actions,2026-12-02T22:07:05Z
+2026-12-02,LRCX,dividende,0.33,,USD,IBKR get_price_history corp_actions,2026-12-02T22:06:00Z
+2026-12-02,GS,dividende,5.0,,USD,IBKR get_price_history corp_actions,2026-12-02T22:06:00Z
