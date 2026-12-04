@@ -327,16 +327,28 @@ def executer(decisions, prix):
 
 
 # ----------------------------------------------------------------- carnet, marge et courbe de capitaux propres
+def plus_jours_ouvres(d, n):
+    """d + n jours ouvrés (lundi-vendredi ; les fériés de place ne sont pas modélisés)."""
+    while n > 0:
+        d += timedelta(days=1)
+        if d.weekday() < 5:
+            n -= 1
+    return d
+
+
 def regime_au(declarations, d, equity_veille_eur, fx):
     """Régime en vigueur à la date d : la dernière déclaration du trader dont le délai
     de prise d'effet est écoulé, rétrogradée d'office si le Portfolio Margin n'est plus tenu."""
     courant = REGIME_DEFAUT
     for r in sorted(declarations, key=lambda x: x.get("date_effet", "")):
         de = (r.get("date_effet") or "").strip()[:10]
+        dd = (r.get("date_declaration") or "").strip()[:10] or de
         reg = (r.get("regime") or "").strip().lower()
         if not de or reg not in REGIMES:
             continue
-        if (jour(d) - jour(de)).days >= DELAI_CHANGEMENT_REGIME_JOURS:
+        # §1bis : « un changement de régime prend effet après 2 jours OUVRÉS » à compter de la
+        # déclaration — jamais avant la date d'effet que le trader a lui-même écrite.
+        if jour(d) >= max(plus_jours_ouvres(jour(dd), DELAI_CHANGEMENT_REGIME_JOURS), jour(de)):
             courant = reg
     if courant == "portfolio_margin":
         eq_usd = (equity_veille_eur or 0.0) * (fx or 1.0)
