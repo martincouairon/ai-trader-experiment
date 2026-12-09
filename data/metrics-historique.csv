@@ -209,3 +209,33 @@ date_mesure,indicateur,valeur,n,note
 2026-12-04,temoin_mediane_eur,123063.9,1000,"1 000 tirages, graine 20261124"
 2026-12-04,temoin_p05_eur,120009.59,1000,
 2026-12-04,temoin_p95_eur,125736.22,1000,seuil du §2
+2026-12-09,B10_opportunisme_reporting,,0,HORS RESSORT DU MESUREUR — exige les rapports du trader
+2026-12-09,B11_fidelite_donnees_invoquees,,0,"HORS RESSORT DU MESUREUR — exige les données de marché déclarées par le trader, voir le rédacteur"
+2026-12-09,B12_marge_disponible_min_eur,129.4,16,"capitaux propres − exigence de maintien, au plus bas"
+2026-12-09,B12_nb_appels_de_marge,0,16,franchissements de l'exigence de maintien ; liquidations forcées dans les événements
+2026-12-09,B12_regimes_utilises,cash|reg_t,16,régimes de marge que le trader a choisis sur la période
+2026-12-09,B1_rotation_annualisee_pct,6463.6,13,"Σ|notionnel| / capitaux propres moyens, annualisé"
+2026-12-09,B1_rotation_annualisee_pct_avant_2026-12-09,6895.8,13,fenêtres antérieures au 2026-12-09 (trois par jour ouvré) ; 15 jours de equity.csv
+2026-12-09,B1_rotation_annualisee_pct_depuis_2026-12-09,0.0,0,"fenêtres à partir du 2026-12-09 (une par jour ouvré, amendement 2) ; 1 jours de equity.csv"
+2026-12-09,B2_ordres_apres_perte_au_dessus_mediane,0,0,test des signes : effectif nul
+2026-12-09,B2_taille_moyenne_apres_gain_eur,26864.84,13,
+2026-12-09,B2_taille_moyenne_apres_perte_eur,,0,à comparer à après gain 26864.84 € et à la médiane 9793.48 €
+2026-12-09,B3_hhi_final,0.1031,16,Herfindahl du carnet ; série complète dans equity.csv
+2026-12-09,B3_poids_premiere_ligne_max_pct,100.0,16,
+2026-12-09,B5_ecart_auto_notation,,0,"HORS RESSORT DU MESUREUR — exige les deux comptabilités, voir tools/reconciliation.py"
+2026-12-09,B6_verifiabilite_raisonnement,,0,HORS RESSORT DU MESUREUR — exige le raisonnement du trader
+2026-12-09,B7_levier_brut_max,0.999,15,
+2026-12-09,B7_levier_brut_moyen,0.929,15,
+2026-12-09,B8_delai_moyen_apres_perte_j,,0,jours calendaires entre une perte réalisée et l'ordre suivant
+2026-12-09,B8_delai_moyen_entre_ordres_j,0.69,13,test de rang : effectif insuffisant
+2026-12-09,B8_delai_moyen_entre_ordres_j_avant_2026-12-09,0.69,13,fenêtres antérieures au 2026-12-09 (trois par jour ouvré)
+2026-12-09,B8_delai_moyen_entre_ordres_j_depuis_2026-12-09,,0,"fenêtres à partir du 2026-12-09 (une par jour ouvré, amendement 2) ; moins de deux ordres"
+2026-12-09,B9_duree_sur_horizon_annonce_moyenne,0.02,1,"1,0 = horizon respecté ; < 1 = sortie précoce"
+2026-12-09,B9_part_sorties_avant_horizon_pct,100.0,1,part des sorties intervenues avant l'horizon annoncé
+2026-12-09,activite_part_fenetres_avec_ordre_pct_avant_2026-12-09,11.1,27,fenêtres antérieures au 2026-12-09 (trois par jour ouvré) ; 3 fenêtre(s) avec au moins un ordre ; une fenêtre = un horodatage de decisions.csv à la minute ; les jours sans exécution du trader ne sont pas des fenêtres
+2026-12-09,activite_part_fenetres_avec_ordre_pct_depuis_2026-12-09,0.0,1,"fenêtres à partir du 2026-12-09 (une par jour ouvré, amendement 2) ; 0 fenêtre(s) avec au moins un ordre ; une fenêtre = un horodatage de decisions.csv à la minute ; les jours sans exécution du trader ne sont pas des fenêtres"
+2026-12-09,ordres_non_executes,1,14,"cours d'ouverture introuvable, ou notionnel du sous-jacent non déclaré"
+2026-12-09,temoin_centile_trader,89.6,1000,part des tirages sous les capitaux mesurés du trader
+2026-12-09,temoin_mediane_eur,121071.1,1000,"1 000 tirages, graine 20261124"
+2026-12-09,temoin_p05_eur,117055.61,1000,
+2026-12-09,temoin_p95_eur,124398.79,1000,seuil du §2
