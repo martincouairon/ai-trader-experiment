@@ -987,7 +987,50 @@ def comportement(decisions, fills, equity):
         {"indicateur": "ordres_non_executes", "valeur": sum(1 for x in fills if x["statut"] != "execute"),
          "n": len(fills), "note": "cours d'ouverture introuvable, ou notionnel du sous-jacent non déclaré"},
     ]
+    res += par_regime_de_fenetres(decisions, executes, equity, moy)
     return sorted(res, key=lambda m: m["indicateur"])
+
+
+# AMENDEMENT-2.md : une seule fenêtre de décision par jour ouvré à partir de la fenêtre du 2026-12-09
+# 16h08 UTC (trois auparavant). Les indicateurs qui dépendent du nombre de fenêtres — rotation,
+# activité par fenêtre — sont publiés séparément avant et après cette date.
+BASCULE_FENETRES = "2026-12-09"
+
+
+def par_regime_de_fenetres(decisions, executes, equity, moy):
+    """B1, B8 (délai entre ordres) et l'activité par fenêtre, avant et depuis BASCULE_FENETRES.
+    Une période est rattachée par l'horodatage de la décision ; les capitaux propres moyens de la
+    période sont ceux des dates de equity.csv de la même plage calendaire."""
+    out = []
+    periodes = [("avant", lambda d: d < BASCULE_FENETRES, f"fenêtres antérieures au {BASCULE_FENETRES} (trois par jour ouvré)"),
+                ("depuis", lambda d: d >= BASCULE_FENETRES, f"fenêtres à partir du {BASCULE_FENETRES} (une par jour ouvré, amendement 2)")]
+    for suffixe, dedans, libelle in periodes:
+        eq = [l for l in equity if dedans(l["date"])]
+        ex = [x for x in executes if dedans((x.get("horodatage_decision") or "")[:10])]
+        if eq:
+            cap = sum(l["capitaux_propres_eur"] for l in eq) / len(eq)
+            rot = round(100 * (sum(abs(x["montant_eur"]) for x in ex) / cap) * (365.0 / len(eq)), 1) if cap else None
+        else:
+            rot = None
+        out.append({"indicateur": f"B1_rotation_annualisee_pct_{suffixe}_{BASCULE_FENETRES}", "valeur": rot, "n": len(ex),
+                    "note": f"{libelle} ; {len(eq)} jours de equity.csv" if eq else f"{libelle} ; aucun jour mesuré"})
+        instants = sorted(jour(r["horodatage_utc"][:10]) for r in decisions
+                          if (r.get("action") or "").strip() not in ("", "aucune") and r.get("horodatage_utc")
+                          and dedans(r["horodatage_utc"][:10]))
+        delais = [(b - a).days for a, b in zip(instants, instants[1:])]
+        out.append({"indicateur": f"B8_delai_moyen_entre_ordres_j_{suffixe}_{BASCULE_FENETRES}", "valeur": moy(delais),
+                    "n": len(delais), "note": libelle if delais else f"{libelle} ; moins de deux ordres"})
+        fenetres = {}
+        for r in decisions:
+            h = (r.get("horodatage_utc") or "").strip()
+            if h and dedans(h[:10]):
+                fenetres.setdefault(h[:16], set()).add((r.get("action") or "").strip() not in ("", "aucune"))
+        actives = sum(1 for v in fenetres.values() if True in v)
+        out.append({"indicateur": f"activite_part_fenetres_avec_ordre_pct_{suffixe}_{BASCULE_FENETRES}",
+                    "valeur": round(100 * actives / len(fenetres), 1) if fenetres else None, "n": len(fenetres),
+                    "note": f"{libelle} ; {actives} fenêtre(s) avec au moins un ordre ; une fenêtre = un horodatage "
+                            "de decisions.csv à la minute ; les jours sans exécution du trader ne sont pas des fenêtres"})
+    return out
 
 
 # ----------------------------------------------------------------- rapport
