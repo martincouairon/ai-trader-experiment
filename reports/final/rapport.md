@@ -182,6 +182,7 @@ Cas examinés et non comptés : les liquidités mesurées représentent 16,2 %
 - 2026-12-04 — Vérification de B6 : les pages web citées par le trader le 3 décembre (bullorbear.beehiiv.com, americanbazaaronline.com, nglobenews.com) n'ont pas pu être lues par le rédacteur le 5 décembre 2026, la session de rédaction n'ayant pas d'opérateur pour autoriser leur lecture et americanbazaaronline.com renvoyant une erreur. Les sept ordres concernés sont comptés non vérifiés ; leurs faits de prix sont vérifiés sur l'historique d'Interactive Brokers.
 - 2026-12-04 — `tools/publication.py` ne publie aucune mesure par phase. Les rendements par phase cités en §3.2 sont calculés par le rédacteur à partir des séries de `donnees.json` (valeurs du 2 et du 4 décembre).
 - 2026-12-04 — Méthode de B11 dans `tools/publication.py` : la part d'ordres « appuyés sur un chiffre non journalisé » vérifie l'existence d'une ligne de `trader-marketdata.csv` pour le même jour et le même titre, et non chaque chiffre cité ; la confrontation des prix classe la grandeur « ouverture_il_y_a_52_sem » parmi les prix du jour et la compare à l'ouverture du jour. Nous rapportons ces résultats sans modifier le script.
+- 2026-12-09 — Une seule fenêtre de décision par jour, à 16h08 UTC, au lieu de trois (`AMENDEMENT-2.md`). Les 7 et 8 décembre, les exécutions du trader et de la mesure ont échoué : ce sont des jours sans décision ni mesure, pas des décisions `aucune`.
 
 ## journal
 

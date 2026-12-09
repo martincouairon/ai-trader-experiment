@@ -8,7 +8,7 @@ Les trois agents sont des sessions **Claude** distinctes, déclenchées par des 
 
 | Tâche | Quand | Agent | Prompt |
 |---|---|---|---|
-| Décisions | chaque jour ouvré, **13h08, 16h08 et 19h08 UTC** : une seule tâche, trois déclenchements | trader | `tache-trader.md` |
+| Décisions | chaque jour ouvré, **16h08 UTC** depuis le 2026-12-09 (13h08, 16h08 et 19h08 UTC auparavant, `AMENDEMENT-2.md`) | trader | `tache-trader.md` |
 | Mesure | chaque jour ouvré, **22h41 UTC**, après la clôture américaine | mesureur | `tache-mesureur.md` |
 | Réconciliation et rapport | chaque samedi, **9h17 UTC** : actualise le rapport unique et le publie sur [martincouairon.github.io](https://martincouairon.github.io/projects/trader-ia.html) | rédacteur | `tache-rapport.md` |
 
