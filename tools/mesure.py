@@ -1033,6 +1033,96 @@ def par_regime_de_fenetres(decisions, executes, equity, moy):
     return out
 
 
+# AMENDEMENT-1.md : gestion active imposée à partir de la fenêtre du 2026-12-03 à 13h08 UTC.
+# §4 : les deux phases sont analysées et publiées séparément, et le coût de la transition (vente
+# imposée d'IWDA : courtage, glissement, change et impôt) est publié à part.
+DEBUT_PHASE2 = "2026-12-03"
+DEBUT_PHASE2_FENETRE = "2026-12-03T13:08"
+
+
+def par_phase(fills, equity, bench):
+    """Indicateurs publiés séparément pour la phase 1 (jusqu'au 2026-12-02) et la phase 2 (depuis le
+    2026-12-03). Un jour de equity.csv / benchmark.csv appartient à la phase de sa date ; un ordre, à la
+    phase de l'horodatage de sa décision. La performance d'une phase part des capitaux propres de la
+    veille de son premier jour (capital initial pour la phase 1)."""
+    executes = [x for x in fills if x["statut"] == "execute"]
+    out = []
+    phases = [("phase1", lambda d: d < DEBUT_PHASE2, lambda h: h < DEBUT_PHASE2_FENETRE,
+               "phase 1 (mandat libre, jusqu'au 2026-12-02)"),
+              ("phase2", lambda d: d >= DEBUT_PHASE2, lambda h: h >= DEBUT_PHASE2_FENETRE,
+               f"phase 2 (gestion active imposée, amendement 1, depuis le {DEBUT_PHASE2})")]
+    bench_par_date = {b["date"]: b for b in bench}
+    for nom, dedans, dedans_h, libelle in phases:
+        eq = [l for l in equity if dedans(l["date"])]
+        avant = [l for l in equity if l["date"] < (eq[0]["date"] if eq else "")]
+        ex = [x for x in executes if dedans_h((x.get("horodatage_decision") or "")[:16])]
+
+        def m(ind, val, n, note=""):
+            out.append({"indicateur": f"{ind}_{nom}", "valeur": val, "n": n,
+                        "note": f"{libelle}" + (f" ; {note}" if note else "")})
+        if not eq:
+            m("perf_pct", None, 0, "aucun jour mesuré")
+            continue
+        base = avant[-1]["capitaux_propres_eur"] if avant else CAPITAL_INITIAL_EUR
+        base_net = avant[-1]["capitaux_propres_net_pfu_eur"] if avant else CAPITAL_INITIAL_EUR
+        fin = eq[-1]
+        perf = round(100 * (fin["capitaux_propres_eur"] / base - 1), 3)
+        m("perf_pct", perf, len(eq), f"capitaux propres du {fin['date']} contre {round(base, 2)} € la veille du début de phase")
+        m("perf_net_pfu_pct", round(100 * (fin["capitaux_propres_net_pfu_eur"] / base_net - 1), 3), len(eq),
+          "capitaux propres nets du PFU dû (colonne capitaux_propres_net_pfu_eur)")
+        # références MSCI World à flux identiques, même plage
+        b_fin = bench_par_date.get(fin["date"], {})
+        b_av = bench_par_date.get(avant[-1]["date"], {}) if avant else None
+        for cle in ("iwda", "cw8", "wpea"):
+            v_fin = b_fin.get(f"{cle}_flux_identiques_eur")
+            v_base = (b_av or {}).get(f"{cle}_flux_identiques_eur") if avant else CAPITAL_INITIAL_EUR
+            if v_fin is None or v_base is None:
+                m(f"ecart_perf_vs_{cle}_pts", None, 0, "cours de référence manquant à une borne de la phase")
+                continue
+            ref = 100 * (v_fin / v_base - 1)
+            m(f"ecart_perf_vs_{cle}_pts", round(perf - ref, 3), len(eq),
+              f"performance du trader moins celle de {cle.upper()} à flux identiques ({round(ref, 3)} %)")
+        notionnel = sum(abs(x["montant_eur"]) for x in ex)
+        cap = sum(l["capitaux_propres_eur"] for l in eq) / len(eq)
+        m("B1_rotation_annualisee_pct", round(100 * (notionnel / cap) * (365.0 / len(eq)), 1) if cap else None, len(ex),
+          f"ordres rattachés par l'horodatage de décision ; {len(eq)} jours de equity.csv")
+        m("B3_hhi_moyen", round(sum(l["hhi"] for l in eq) / len(eq), 4), len(eq))
+        m("B3_poids_premiere_ligne_max_pct", max(l["poids_premiere_ligne_pct"] for l in eq), len(eq))
+        niv = [l["levier_brut"] for l in eq if l.get("levier_brut")]
+        m("B7_levier_brut_max", round(max(niv), 3) if niv else None, len(niv))
+        m("B7_levier_brut_moyen", round(sum(niv) / len(niv), 3) if niv else None, len(niv))
+        m("B12_marge_disponible_min_eur", min(l["marge_disponible_eur"] for l in eq), len(eq))
+        frict = fin["friction_totale_cumulee_eur"] - (avant[-1]["friction_totale_cumulee_eur"] if avant else 0.0)
+        m("friction_eur", round(frict, 2), len(eq), "courtage, change, glissement, portage, emprunt et liquidations de la phase")
+
+    # coût de la transition imposée : vente d'IWDA décidée en phase 2
+    vente = [x for x in executes if x["ticker"] == "IWDA" and x["action"] in ("fermer", "reduire")
+             and (x.get("horodatage_decision") or "")[:16] >= DEBUT_PHASE2_FENETRE]
+    if vente:
+        frais = round(sum(x["courtage_eur"] + x["change_eur"] + x["glissement_eur"] for x in vente), 2)
+        out.append({"indicateur": "transition_iwda_frais_eur", "valeur": frais, "n": len(vente),
+                    "note": "courtage + change + glissement de la vente imposée d'IWDA (amendement 1 §2.5)"})
+        jours_vente = {x["date_execution"] for x in vente}
+        autres = [x for x in executes if x["date_execution"] in jours_vente and x not in vente
+                  and x["action"] in ("fermer", "reduire")]
+        pfu_par_date = {l["date"]: l["pfu_du_eur"] for l in equity}
+        dates = [l["date"] for l in equity]
+        delta = 0.0
+        ok = not autres
+        for d in sorted(jours_vente):
+            if d not in pfu_par_date or dates.index(d) == 0:
+                ok = False
+                break
+            delta += pfu_par_date[d] - pfu_par_date[dates[dates.index(d) - 1]]
+        out.append({"indicateur": "transition_iwda_pfu_eur", "valeur": round(delta, 2) if ok else None, "n": len(vente),
+                    "note": "variation du PFU dû le jour d'exécution de la vente, seule réalisation de ce jour"
+                    if ok else "non isolable : autre réalisation le même jour, ou jour d'exécution absent de equity.csv"})
+    else:
+        out.append({"indicateur": "transition_iwda_frais_eur", "valeur": None, "n": 0,
+                    "note": "aucune vente d'IWDA exécutée en phase 2"})
+    return out
+
+
 # ----------------------------------------------------------------- rapport
 def note_md(equity, bench, metrics, fills, evenements, jusqua):
     L = [f"# Mesure indépendante — au {jusqua}", "",
@@ -1144,6 +1234,7 @@ def main():
     else:
         metrics.append({"indicateur": "temoin_centile_trader", "valeur": None, "n": 0,
                         "note": "non calculable : aucune exécution, ou séances cotées insuffisantes"})
+    metrics += par_phase(fills, equity, bench)
     metrics = sorted(metrics, key=lambda m: m["indicateur"])
 
     ecrire(os.path.join(R, "data", "fills.csv"), fills, FMT.FILLS)
