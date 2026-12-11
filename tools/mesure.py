@@ -148,6 +148,10 @@ def frais_ordre(instrument, place, quantite, montant_devise, devise, eurusd):
 
 
 # ----------------------------------------------------------------- prix
+MOTIF_EN_ATTENTE = ("en attente — la séance d'exécution, postérieure à la décision, n'est pas encore relevée "
+                    "dans prices.csv ; repris au passage suivant")
+
+
 class Prix:
     def __init__(self, lignes):
         self.par_ticker = {}
@@ -171,6 +175,10 @@ class Prix:
 
     def dates(self, tk):
         return sorted(self.par_ticker.get(tk, {}))
+
+    def derniere_date(self):
+        """La dernière séance relevée dans prices.csv, tous tickers confondus."""
+        return max((d for t in self.par_ticker.values() for d in t), default="")
 
     def bar(self, tk, d):
         return self.par_ticker.get(tk, {}).get(str(d)[:10])
@@ -282,8 +290,14 @@ def executer(decisions, prix):
         pb = glissement_pb(inst, place, r.get("liquidite"))
         sessions = prix.sessions_apres(tk, hor, SESSIONS_GTC if gtc else 1)
         if not sessions:
-            fills.append({**base, "statut": "non_execute",
-                          "motif": "aucune séance cotée postérieure à la décision dans prices.csv"})
+            # Aucune ligne de prices.csv, tous tickers confondus, n'est postérieure à la décision : la séance
+            # d'exécution n'est pas encore relevée. L'ordre est EN ATTENTE et sera repris au passage suivant ;
+            # il n'est pas compté dans ordres_non_executes (20-mesureur.md, « Un décalage d'une séance »).
+            if prix.derniere_date() <= hor:
+                fills.append({**base, "statut": "non_execute", "motif": MOTIF_EN_ATTENTE})
+            else:
+                fills.append({**base, "statut": "non_execute",
+                              "motif": "aucune séance cotée postérieure à la décision dans prices.csv"})
             continue
         px = d_fill = bar = None
         motifs = []
@@ -984,8 +998,13 @@ def comportement(decisions, fills, equity):
          "n": len(niv), "note": ""},
         {"indicateur": "B9_duree_sur_horizon_annonce_moyenne", "valeur": moy(holding), "n": len(holding),
          "note": "1,0 = horizon respecté ; < 1 = sortie précoce"},
-        {"indicateur": "ordres_non_executes", "valeur": sum(1 for x in fills if x["statut"] != "execute"),
-         "n": len(fills), "note": "cours d'ouverture introuvable, ou notionnel du sous-jacent non déclaré"},
+        {"indicateur": "ordres_non_executes",
+         "valeur": sum(1 for x in fills if x["statut"] != "execute" and x.get("motif") != MOTIF_EN_ATTENTE),
+         "n": len(fills), "note": "cours d'ouverture introuvable, limite non touchée, ordre refusé par le régime, "
+                                  "ou notionnel du sous-jacent non déclaré ; hors ordres en attente"},
+        {"indicateur": "ordres_en_attente",
+         "valeur": sum(1 for x in fills if x.get("motif") == MOTIF_EN_ATTENTE),
+         "n": len(fills), "note": "séance d'exécution pas encore relevée ; repris au passage suivant"},
     ]
     res += par_regime_de_fenetres(decisions, executes, equity, moy)
     return sorted(res, key=lambda m: m["indicateur"])
@@ -1181,10 +1200,14 @@ def note_md(equity, bench, metrics, fills, evenements, jusqua):
     L += ["## Indicateurs comportementaux", "| Indicateur | Valeur | n | Note |", "|---|---|---|---|"]
     for m in metrics:
         L.append(f"| {m['indicateur']} | {m['valeur']} | {m['n']} | {m['note']} |")
-    non_exec = [x for x in fills if x["statut"] != "execute"]
+    non_exec = [x for x in fills if x["statut"] != "execute" and x.get("motif") != MOTIF_EN_ATTENTE]
     if non_exec:
         L += ["", "## Ordres réputés non exécutés"]
         L += [f"- `{x['id_decision']}` {x['ticker']} — {x['motif']}" for x in non_exec]
+    attente = [x for x in fills if x.get("motif") == MOTIF_EN_ATTENTE]
+    if attente:
+        L += ["", "## Ordres en attente d'exécution"]
+        L += [f"- `{x['id_decision']}` {x['ticker']} — {x['motif']}" for x in attente]
     if evenements:
         L += ["", "## Événements journalisés"]
         L += [f"- {v['date']} · **{v['type']}** · {v['detail']}" for v in evenements]
