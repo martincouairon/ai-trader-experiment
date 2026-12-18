@@ -180,6 +180,17 @@ class Prix:
         """La dernière séance relevée dans prices.csv, tous tickers confondus."""
         return max((d for t in self.par_ticker.values() for d in t), default="")
 
+    def seance_non_relevee(self, d):
+        """Jour ouvré postérieur à la dernière séance relevée : aucun cours de ce jour n'est encore
+        dans prices.csv (relevé impossible, ou pas encore fait). Rien ne s'y valorise sans le dire."""
+        return jour(d).weekday() < 5 and jour(d) > jour(self.derniere_date() or d)
+
+    def place_cotee(self, devise, d):
+        """Un titre (hors change) de la même devise a une barre datée d : la place a coté ce jour-là."""
+        d = str(d)[:10]
+        return any(d in t and b[d]["devise"] == devise and tk.upper().split(".")[0] not in ("EURUSD", "EUR")
+                   for tk, t in self.par_ticker.items() for b in (t,))
+
     def bar(self, tk, d):
         return self.par_ticker.get(tk, {}).get(str(d)[:10])
 
@@ -562,6 +573,15 @@ def derouler(fills, prix, jusqua, declarations=None):
             if not bar:
                 manquants.append(cle)
                 continue
+            if jour(dd) < jour(ds) and jour(ds).weekday() < 5 and \
+                    (prix.seance_non_relevee(ds) or prix.place_cotee(p["devise"], ds)):
+                # la ligne garde sa dernière clôture pour ne pas disparaître du bilan, mais le report
+                # est déclaré : la valorisation du jour est incomplète
+                manquants.append(f"{cle} (clôture du {dd} reportée)")
+            if p["devise"] == "USD" and jour(ds).weekday() < 5 and ds not in prix.fx \
+                    and not any("EURUSD" in m for m in manquants):
+                dfx = max((x for x in prix.fx if jour(x) <= jour(ds)), default=None)
+                manquants.append(f"EURUSD (taux du {dfx} reporté)")
             px = bar["cloture"]
             fx = prix.taux(ds) if p["devise"] == "USD" else 1.0
             if p["inst"] == "future":
@@ -707,7 +727,8 @@ def benchmark(equity, prix, jusqua):
             # Un jour où Euronext a coté (IWDA a une barre datée ds), une série de recoupement
             # sans cours du jour est un trou : on ne reporte pas sa dernière clôture, qui
             # fabriquerait un faux écart de suivi contre IWDA.
-            if r != "IWDA" and jour(cands[-1]) < jour(ds) and ds in prix.refs.get("IWDA", {}):
+            if jour(cands[-1]) < jour(ds) and (prix.seance_non_relevee(ds)
+                                               or (r != "IWDA" and ds in prix.refs.get("IWDA", {}))):
                 row[f"{r.lower()}_flux_identiques_eur"] = None
                 row[f"ecart_vs_{r.lower()}_eur"] = None
                 row[f"ecart_net_vs_{r.lower()}_eur"] = None
@@ -766,7 +787,8 @@ def benchmark_investisseurs(equity, prix):
             dd, bar = prix.derniere_cloture(tk, ds)
             if not bar or jour(dd) < jour(dates[0]):
                 continue
-            if jour(dd) < jour(ds) and any(prix.bar(t, ds) for t in CALENDRIER_INVESTISSEURS.get(tk, ())):
+            if jour(dd) < jour(ds) and (prix.seance_non_relevee(ds)
+                                        or any(prix.bar(t, ds) for t in CALENDRIER_INVESTISSEURS.get(tk, ()))):
                 trous_investisseurs.setdefault(tk, []).append((ds, dd))
                 continue
             fx = prix.taux(ds) if dev == "USD" else 1.0
@@ -830,6 +852,9 @@ def buy_and_hold(fills, prix, dates):
     out = {}
     for d in dates:
         if jour(d) < jour(j0):
+            continue
+        if prix.seance_non_relevee(d):
+            out[d] = None                              # séance non relevée : trou, pas de report
             continue
         v = cash
         for x in lots:
@@ -1152,6 +1177,9 @@ def note_md(equity, bench, metrics, fills, evenements, jusqua):
               "`data/prices.csv` sont renseignés."]
         return "\n".join(L) + "\n"
     e = equity[-1]
+    if e.get("cours_manquants"):
+        L += [f"⚠ **Valorisation du {e['date']} incomplète** — cours manquants ou reportés : "
+              f"{e['cours_manquants'].replace(';', ', ')}. Les chiffres ci-dessous en dépendent.", ""]
     L += [f"**Capitaux propres {e['capitaux_propres_eur']:,.0f} €** "
           f"(net de PFU {e['capitaux_propres_net_pfu_eur']:,.0f} €) · "
           f"performance **{e['perf_depuis_debut_pct']} %** depuis le {DATE_DEBUT}".replace(",", " "),
