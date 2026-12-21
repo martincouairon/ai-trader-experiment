@@ -756,9 +756,12 @@ def benchmark(equity, prix, jusqua):
 
 # Instruments cotés au même calendrier que chaque véhicule : si l'un d'eux a une barre datée
 # du jour et pas le véhicule, sa place a coté et le cours manquant est un trou, pas un jour férié.
-# PSH (ligne de Londres) n'a aucun témoin de calendrier relevé : son report reste possible.
+# PSH (ligne USD de Londres) n'a aucun témoin relevé sur sa propre place : IWDA (Amsterdam) lui
+# sert de témoin. Les deux calendriers diffèrent sur les jours fériés britanniques : ces jours-là,
+# PSH est déclaré en trou au lieu d'être reporté. Un trou déclaré à tort vaut mieux qu'un report
+# silencieux : sans témoin, une séance relevée sans cours PSH reportait sa dernière clôture.
 CALENDRIER_INVESTISSEURS = {"BRK-B": ("ARKK",), "ARKK": ("BRK-B",),
-                            "CARMPAT": ("IWDA", "CW8", "WPEA"), "PSH": ()}
+                            "CARMPAT": ("IWDA", "CW8", "WPEA"), "PSH": ("IWDA",)}
 trous_investisseurs = {}   # ticker -> [(date, date de la dernière clôture connue)]
 
 
