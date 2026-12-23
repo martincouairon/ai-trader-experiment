@@ -760,7 +760,10 @@ def benchmark(equity, prix, jusqua):
 # sert de témoin. Les deux calendriers diffèrent sur les jours fériés britanniques : ces jours-là,
 # PSH est déclaré en trou au lieu d'être reporté. Un trou déclaré à tort vaut mieux qu'un report
 # silencieux : sans témoin, une séance relevée sans cours PSH reportait sa dernière clôture.
-CALENDRIER_INVESTISSEURS = {"BRK-B": ("ARKK",), "ARKK": ("BRK-B",),
+# BRK-B et ARKK ne pouvaient servir de témoin que l'un à l'autre : le jour où les deux manquaient
+# alors que New York avait coté, leur dernière clôture était reportée en silence. XOM (NYSE),
+# série conservée pour le témoin aléatoire et relevée à chaque séance, leur sert aussi de témoin.
+CALENDRIER_INVESTISSEURS = {"BRK-B": ("ARKK", "XOM"), "ARKK": ("BRK-B", "XOM"),
                             "CARMPAT": ("IWDA", "CW8", "WPEA"), "PSH": ("IWDA",)}
 trous_investisseurs = {}   # ticker -> [(date, date de la dernière clôture connue)]
 
