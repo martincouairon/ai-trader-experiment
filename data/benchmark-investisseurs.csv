@@ -27,6 +27,9 @@ date,ticker,investisseur,vehicule,devise,cours,valeur_flux_identiques_eur,qualit
 2026-12-19,BRK-B,Warren Buffett,"Berkshire Hathaway (classe B), NYSE",USD,576.17,123060.62,web_horodate
 2026-12-20,BRK-B,Warren Buffett,"Berkshire Hathaway (classe B), NYSE",USD,576.17,123060.62,web_horodate
 2026-12-21,BRK-B,Warren Buffett,"Berkshire Hathaway (classe B), NYSE",USD,577.74,123050.1,web_horodate
+2026-12-22,BRK-B,Warren Buffett,"Berkshire Hathaway (classe B), NYSE",USD,584.17,124431.22,web_horodate
+2026-12-23,BRK-B,Warren Buffett,"Berkshire Hathaway (classe B), NYSE",USD,585.42,125047.98,web_horodate
+2026-12-24,BRK-B,Warren Buffett,"Berkshire Hathaway (classe B), NYSE",USD,587.84,125212.95,web_horodate
 2026-11-24,PSH,Bill Ackman,"Pershing Square Holdings, Euronext Amsterdam",USD,49.72,120000.0,primaire
 2026-11-25,PSH,Bill Ackman,"Pershing Square Holdings, Euronext Amsterdam",USD,48.7,117449.85,primaire
 2026-11-26,PSH,Bill Ackman,"Pershing Square Holdings, Euronext Amsterdam",USD,50.6,122090.49,primaire
