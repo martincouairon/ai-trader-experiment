@@ -696,6 +696,11 @@ def derouler(fills, prix, jusqua, declarations=None):
 trous_refs = {}   # date -> [(ticker, date de la dernière clôture connue)] : cours du jour absent
 
 
+# Témoins de calendrier des références : une barre datée du jour pour l'un d'eux prouve qu'Euronext
+# a coté, et un cours de référence manquant ce jour-là est un trou, jamais un report.
+CALENDRIER_REFERENCES = {"IWDA": ("ASML", "CW8", "WPEA"), "CW8": ("IWDA",), "WPEA": ("IWDA",)}
+
+
 def benchmark(equity, prix, jusqua):
     """Les trois supports MSCI World à flux identiques, plus le Livret A.
     IWDA est la seule série de qualité primaire ; CW8 et WPEA servent au recoupement."""
@@ -727,8 +732,11 @@ def benchmark(equity, prix, jusqua):
             # Un jour où Euronext a coté (IWDA a une barre datée ds), une série de recoupement
             # sans cours du jour est un trou : on ne reporte pas sa dernière clôture, qui
             # fabriquerait un faux écart de suivi contre IWDA.
+            # IWDA lui-même a besoin d'un témoin : le jour où Euronext a coté (ASML, CW8 ou WPEA
+            # ont une barre datée ds) sans cours IWDA, sa dernière clôture était reportée en silence,
+            # et l'écart du trader, le buy-and-hold et les écarts de recoupement en dépendaient.
             if jour(cands[-1]) < jour(ds) and (prix.seance_non_relevee(ds)
-                                               or (r != "IWDA" and ds in prix.refs.get("IWDA", {}))):
+                                               or any(prix.bar(t, ds) for t in CALENDRIER_REFERENCES[r])):
                 row[f"{r.lower()}_flux_identiques_eur"] = None
                 row[f"ecart_vs_{r.lower()}_eur"] = None
                 row[f"ecart_net_vs_{r.lower()}_eur"] = None
@@ -763,8 +771,10 @@ def benchmark(equity, prix, jusqua):
 # BRK-B et ARKK ne pouvaient servir de témoin que l'un à l'autre : le jour où les deux manquaient
 # alors que New York avait coté, leur dernière clôture était reportée en silence. XOM (NYSE),
 # série conservée pour le témoin aléatoire et relevée à chaque séance, leur sert aussi de témoin.
+# PSH n'avait qu'IWDA pour témoin : le jour où IWDA lui-même manquait (24 décembre), la clôture PSH
+# du 17 était reportée en silence. ASML (Euronext Amsterdam, ligne détenue) lui sert aussi de témoin.
 CALENDRIER_INVESTISSEURS = {"BRK-B": ("ARKK", "XOM"), "ARKK": ("BRK-B", "XOM"),
-                            "CARMPAT": ("IWDA", "CW8", "WPEA"), "PSH": ("IWDA",)}
+                            "CARMPAT": ("IWDA", "CW8", "WPEA"), "PSH": ("IWDA", "ASML")}
 trous_investisseurs = {}   # ticker -> [(date, date de la dernière clôture connue)]
 
 
@@ -864,7 +874,12 @@ def buy_and_hold(fills, prix, dates):
             continue
         v = cash
         for x in lots:
+            # le jour où la place du lot a coté sans cours pour lui, sa dernière clôture n'est pas
+            # reportée : le buy-and-hold du jour est un trou, comme la référence qu'il accompagne
+            dd, _ = prix.derniere_cloture(x["ticker"], d)
             u = valeur_eur(prix, x["ticker"], x["devise"], d)
+            if dd and jour(dd) < jour(d) and prix.place_cotee(x["devise"], d):
+                u = None
             if u is None:
                 v = None
                 break
