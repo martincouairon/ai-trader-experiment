@@ -84,6 +84,9 @@ date,ticker,investisseur,vehicule,devise,cours,valeur_flux_identiques_eur,qualit
 2026-12-19,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,76.7,140168.79,web_horodate
 2026-12-20,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,76.7,140168.79,web_horodate
 2026-12-21,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,77.5,141233.84,web_horodate
+2026-12-22,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,75.71,137984.68,web_horodate
+2026-12-23,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,76.74,140255.03,web_horodate
+2026-12-24,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,77.2,140700.27,web_horodate
 2026-11-24,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,830.72,120000.0,web_horodate
 2026-11-25,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,826.31,119362.96,web_horodate
 2026-11-26,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,829.36,119803.54,web_horodate
@@ -112,3 +115,4 @@ date,ticker,investisseur,vehicule,devise,cours,valeur_flux_identiques_eur,qualit
 2026-12-19,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,844.64,122010.79,web_horodate
 2026-12-20,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,844.64,122010.79,web_horodate
 2026-12-22,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,846.92,122340.14,web_horodate
+2026-12-23,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,848.93,122630.49,web_horodate
