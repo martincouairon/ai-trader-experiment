@@ -1189,7 +1189,7 @@ def par_phase(fills, equity, bench):
 
 
 # ----------------------------------------------------------------- rapport
-def note_md(equity, bench, metrics, fills, evenements, jusqua):
+def note_md(equity, bench, metrics, fills, evenements, jusqua, prix=None):
     L = [f"# Mesure indépendante — au {jusqua}", "",
          "Produit par `tools/mesure.py`. Le mesureur n'a lu ni la comptabilité du trader, "
          "ni sa charte, ni ses rapports.", ""]
@@ -1226,6 +1226,11 @@ def note_md(equity, bench, metrics, fills, evenements, jusqua):
             v, ec = b.get(f"{cle}_flux_identiques_eur"), b.get(f"ecart_vs_{cle}_eur")
             ecn = b.get(f"ecart_net_vs_{cle}_eur")
             trou = [dd for (tk, dd) in trous_refs.get(b["date"], []) if tk.lower() == cle]
+            # L'étiquette « primaire IBKR » n'est vraie que si la barre du jour l'est : un relevé web
+            # en remplacement d'IBKR se déclare avec la qualité écrite dans prices.csv.
+            bq = prix.bar(cle.upper(), b["date"]) if prix is not None else None
+            if bq and bq.get("qualite") and q.startswith("primaire") and bq["qualite"] != "primaire":
+                q = f"**{bq['qualite']}** (relevé web en remplacement d'IBKR)"
             if v is None and trou:
                 L.append(f"| {nom} | — | — | — | {q} · **trou : aucun cours du {b['date']} "
                          f"(dernière clôture relevée au {trou[0]}), non reportée** |")
@@ -1322,7 +1327,7 @@ def main():
     hist += [{"date_mesure": a.jusqua, **m} for m in metrics]
     ecrire(chemin_h, hist, FMT.METRICS_HISTORIQUE)
 
-    note = note_md(equity, bench, metrics, fills, evenements, a.jusqua)
+    note = note_md(equity, bench, metrics, fills, evenements, a.jusqua, prix)
     chemin = os.path.join(R, "reports", "mesureur", f"mesure-{a.jusqua}.md")
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
     open(chemin, "w", encoding="utf-8").write(note)
