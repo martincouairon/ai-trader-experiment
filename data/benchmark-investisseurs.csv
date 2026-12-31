@@ -36,6 +36,7 @@ date,ticker,investisseur,vehicule,devise,cours,valeur_flux_identiques_eur,qualit
 2026-12-28,BRK-B,Warren Buffett,"Berkshire Hathaway (classe B), NYSE",USD,589.19,125897.5,primaire
 2026-12-29,BRK-B,Warren Buffett,"Berkshire Hathaway (classe B), NYSE",USD,590.88,126778.48,primaire
 2026-12-30,BRK-B,Warren Buffett,"Berkshire Hathaway (classe B), NYSE",USD,591.36,127198.71,primaire
+2026-12-31,BRK-B,Warren Buffett,"Berkshire Hathaway (classe B), NYSE",USD,587.01,126912.63,primaire
 2026-11-24,PSH,Bill Ackman,"Pershing Square Holdings, Euronext Amsterdam",USD,49.72,120000.0,primaire
 2026-11-25,PSH,Bill Ackman,"Pershing Square Holdings, Euronext Amsterdam",USD,48.7,117449.85,primaire
 2026-11-26,PSH,Bill Ackman,"Pershing Square Holdings, Euronext Amsterdam",USD,50.6,122090.49,primaire
@@ -72,6 +73,7 @@ date,ticker,investisseur,vehicule,devise,cours,valeur_flux_identiques_eur,qualit
 2026-12-27,PSH,Bill Ackman,"Pershing Square Holdings, Euronext Amsterdam",USD,51.2,126567.09,primaire
 2026-12-29,PSH,Bill Ackman,"Pershing Square Holdings, Euronext Amsterdam",USD,51.5,128279.19,primaire
 2026-12-30,PSH,Bill Ackman,"Pershing Square Holdings, Euronext Amsterdam",USD,51.26,128000.62,primaire
+2026-12-31,PSH,Bill Ackman,"Pershing Square Holdings, Euronext Amsterdam",USD,50.5,126751.6,primaire
 2026-11-24,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,67.46,120000.0,primaire
 2026-11-25,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,67.36,119732.04,primaire
 2026-11-26,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,67.36,119789.35,primaire
@@ -109,6 +111,7 @@ date,ticker,investisseur,vehicule,devise,cours,valeur_flux_identiques_eur,qualit
 2026-12-28,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,76.01,138969.66,primaire
 2026-12-29,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,75.56,138715.73,primaire
 2026-12-30,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,74.67,137424.58,primaire
+2026-12-31,ARKK,Cathie Wood,"ARK Innovation ETF, NYSE Arca",USD,74.07,137021.65,primaire
 2026-11-24,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,830.72,120000.0,web_horodate
 2026-11-25,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,826.31,119362.96,web_horodate
 2026-11-26,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,829.36,119803.54,web_horodate
@@ -145,3 +148,4 @@ date,ticker,investisseur,vehicule,devise,cours,valeur_flux_identiques_eur,qualit
 2026-12-27,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,850.47,122852.95,web_horodate
 2026-12-28,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,850.31,122829.83,web_horodate
 2026-12-29,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,850.19,122812.5,web_horodate
+2026-12-30,CARMPAT,Édouard Carmignac,"Carmignac Patrimoine A EUR Acc (FR0010135103), valeur liquidative",EUR,851.22,122961.29,web_horodate
