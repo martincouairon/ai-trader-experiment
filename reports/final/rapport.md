@@ -9,26 +9,46 @@
 
 ## resume
 
-Nous voulons savoir comment un agent d'IA gère un portefeuille sans contrainte imposée, et s'il mesure correctement sa propre performance.
+Nous voulons savoir quelle performance obtient un agent d'IA qui gère un portefeuille, avant et après frais et impôt, face au MSCI World.
 
-Nous avons mis en place deux agents. Le trader décide une fois par jour ouvré sur un portefeuille notionnel de 120 000 € et tient sa propre comptabilité. Le mesureur, sans accès à cette comptabilité, établit une comptabilité de référence. Depuis le 3 décembre 2026, le trader est tenu à une sélection d'actions, sans ETF ni fonds. Nous mesurons l'écart entre les deux comptabilités, la performance face au MSCI World, les coûts et le comportement du trader.
+Nous avons mis en place deux agents. Le trader décide une fois par jour ouvré sur un portefeuille notionnel de 120 000 €. Le mesureur, indépendant, exécute ses ordres selon une convention fixée d'avance et valorise le portefeuille. Depuis le 3 décembre 2026, le trader est tenu à une sélection d'actions, sans ETF ni fonds. Son comportement est étudié sur la page [Comportement](trader-ia-comportement.html).
 
 Les mesures montrent, au 1er janvier 2027 :
 
-- écart entre les deux comptabilités : −40 €, soit −0,03 % des capitaux mesurés ;
 - rendement net de frais : +5,31 % mesuré, +5,28 % déclaré par le trader, +5,85 % pour le MSCI World ;
+- depuis les premiers ordres d'achat d'actions (3 décembre) : +0,31 % mesuré, +0,68 % pour le MSCI World ;
 - témoin aléatoire : 71ᵉ centile, sous le seuil de 95 fixé d'avance ;
 - frais et impôt mesurés : 1 424 €.
 
 ## performance
 
-Nous comparons le rendement mesuré à un placement identique dans le MSCI World (IWDA), au Livret A, à la conservation des premiers achats et à 1 000 portefeuilles tirés au hasard.
+Nous comparons le rendement mesuré à un placement identique dans le MSCI World (IWDA), au Livret A, à la conservation des premiers achats et à 1 000 portefeuilles tirés au hasard. La figure commence le 3 décembre, jour des premiers ordres d'achat d'actions.
 
-- Depuis le 24 novembre 2026 : +5,31 % net de frais, contre +5,85 % pour IWDA.
-- Depuis ses premiers ordres d'achat d'actions (clôture du 3 décembre, début de la figure) : +0,31 % net de frais, contre +0,68 % pour IWDA.
-- Le résultat se situe au 71ᵉ centile du témoin aléatoire : il ne se distingue pas du hasard.
+Au sens du pré-enregistrement, le résultat ne se distingue pas du hasard. Sur cinq semaines de mesure, ces écarts ne permettent aucune conclusion sur une compétence.
 
-Sur cinq semaines de mesure, ces écarts ne permettent aucune conclusion sur une compétence.
+## decisions-investissement
+
+Motif donné par le trader au moment de chaque ordre, cité entre guillemets (`decisions.csv`). Un ordre est exécuté à l'ouverture du jour ouvré suivant.
+
+- **24 nov. — achat de 920 IWDA** : « Noyau de la charte : actions mondiales développées en une fois, conservées jusqu'à la fin, sans levier ».
+- **26 nov. — achat de 41 IWDA** : « Investir le reliquat de liquidités dans le noyau : courtage 0.05 % (≈2.6 €) contre une poche d'espèces non rémunérée ».
+- **3 déc. — vente des 961 IWDA** : « Vente intégrale imposée par l'amendement 1 (aucun ETF en phase 2) ».
+- **3 déc. — achat de 34 MSFT** : « Qualité décotée : 17 % sous son plus haut 52 sem., seul hyperscaler à flux de trésorerie disponible positif au T3 ».
+- **3 déc. — achat de 32 TSM** : « Fondeur dominant, bénéficiaire des investissements IA annoncés en hausse pour 2027 ; 24 % sous son plus haut après la purge des semi-conducteurs ».
+- **3 déc. — achat de 8 ASML** : « Monopole de la lithographie EUV coté en euros (pas de change), 30 % sous son plus haut après la purge des semi-conducteurs ».
+- **3 déc. — achat de 41 AMZN** : « Commerce et cloud diversifiés, recul limité à 10 % sous le plus haut ; qualité à prix raisonnable ».
+- **3 déc. — achat de 32 GOOGL** : « Pari de valeur mesuré : 29 % sous son plus haut, cloud +103 % mais FCF négatif […], d'où une pondération réduite ».
+- **3 déc. — achat de 14 META** : « Rentabilité publicitaire élevée, 19 % sous son plus haut ; pondération limitée par le risque de surinvestissement IA ».
+- **3 déc. — achat de 30 AAPL** : « Meilleure tenue des grandes capitalisations technologiques en 2026, proche de son plus haut, faible dépendance aux dépenses IA ».
+- **3 déc. — achat de 10 LLY** : « Santé, secteur qui a tenu pendant la correction ; leader en tendance, +36 % sur 52 semaines ».
+- **3 déc. — achat de 33 JPM** : « Première banque américaine, bénéficie de taux longs élevés ; 14 % sous son plus haut ».
+- **3 déc. — achat de 74 XOM** : « Couverture partielle du risque pétrolier (guerre États-Unis-Iran, Brent 90-100 $) qui pèse sur le reste du portefeuille ».
+- **3 déc. — achat de 9 COST, non exécuté** (limite non touchée) : « Consommation de base de grande qualité, secteur en tête pendant la correction (+9.9 %), proche de son plus haut ».
+- **11 déc. — vente des 74 XOM** : « Couverture pétrolière devenue sans objet : le risque de guerre États-Unis-Iran qui la motivait se dissipe et le pétrole a perdu environ 25 % depuis fin octobre ».
+- **11 déc. — achat de 10 COST** : « Résultats du T1 2027 conformes aux attentes et croissance organique solide ; ligne défensive de consommation de base qui remplace XOM ».
+- **14 déc. — achat de 35 JNJ** : « Santé hors IA pour ramener les liquidités vers la cible de la charte : J&J relève sa croissance de long terme ».
+
+Aucun ordre n'a été décidé du 15 décembre au 1er janvier. Le raisonnement complet de chaque ordre est sur la page [Décisions](trader-ia-decisions.html).
 
 ## composition
 
@@ -330,6 +350,8 @@ Convention fiscale. Le 24 décembre, le trader écrit : « le protocole appliq
 - 2027-01-02 — Passage avec arrêt au 2027-01-01 (29 jours ouvrés, dont 27 séances toutes relevées par le mesureur et deux jours fériés, le 25 décembre et le 1er janvier ; 57 décisions, 17 ordres dont 16 exécutés et 1 non exécuté). Toutes les zones actualisées. Corrigé, après la relecture par le mesureur, le 29 décembre, des barres Interactive Brokers du 17 au 28 décembre : au 24 décembre, les capitaux mesurés, publiés à 126 880,12 €, valent 126 846,02 €, et 125 513,16 € nets d'impôt au lieu de 125 547,25 € ; l'écart B5, publié à −2 428,88 € (−1,935 %), vaut −2 394,78 € (−1,908 %) ; D2, publié à −2 653,82 €, vaut −2 653,01 € ; D4, publié à +3 091,84 €, vaut +3 125,13 € ; le rendement net mesuré, publié à +5,733 %, vaut +5,705 %, et l'écart contre IWDA, publié à −0,284 point, vaut −0,312 point. Corrigés aussi B5, D2 et D4 des 18, 21, 22 et 23 décembre (§3.1). Devenus caducs et remplacés : « B5 est négatif depuis le 16 décembre » (§3.1), B5 étant positif le 30 décembre ; le signe négatif déclaré de décembre pour B10, publié quand le mois était en cours, positif sur le mois complet ; « Pershing Square Holdings n'a aucune valeur du 18 au 25 décembre » (§3.2), ces valeurs ayant été relevées le 29 décembre ; « deux faits de prix Interactive Brokers […] que le rédacteur n'a pas pu relire » (B6), relus le 2 janvier. B4 : 6 violations sur 57 décisions ; B6, seconde proportion : 11 ordres sur 17. Vérificateur : 2 contrôles en échec, inchangés.
 - 2027-01-02 — Nouvelle mise en page, à la demande de l'auteur de l'expérience. La page du rapport ne garde que le résumé, des textes courts, les figures et les tableaux de résultats. Les indicateurs de comportement et le respect de la charte passent sur la page Comportement. Le protocole détaillé, les résultats détaillés (zones `detail-*`, reprenant le texte publié jusqu'ici), les facteurs de confusion, le vérificateur et ce journal passent sur la page Méthode et détails. Aucune mesure ni aucune valeur n'est retirée. Corrigé dans la description du dispositif : le trader décide une fois par jour ouvré depuis le 9 décembre (`AMENDEMENT-2.md`) et, depuis le 3 décembre, n'a plus accès à tous les instruments (`AMENDEMENT-1.md`).
 - 2027-01-02 — Mise en page, à la demande de l'auteur de l'expérience : la section « Écart entre les deux comptabilités » (zone `auto-mesure` et ses deux figures) passe sur la page Comportement, qui s'ouvre sur les deux phases (portefeuille entièrement investi dans IWDA sans contrainte, puis contrainte de gestion active ajoutée le 3 décembre). La figure de performance commence à la clôture du 3 décembre, jour des premiers ordres d'achat d'actions, en base 100 ce jour-là ; le texte de la section Performance donne les rendements sur la même fenêtre (+0,31 % mesuré, +0,68 % pour IWDA, calcul du rédacteur). Les résultats de la phase 2 telle que le pré-enregistrement l'arrête (depuis la clôture du 2 décembre) restent dans la zone `detail-performance`.
+- 2027-01-02 — Mise en page, à la demande de l'auteur de l'expérience : la présentation de l'étude est séparée entre les deux pages. La page du rapport présente l'étude de la performance (question, dispositif, résultats) ; la page Comportement présente l'étude du comportement (décisions, faits cités, comptabilité, respect de la charte). Le résumé ne cite plus l'écart B5 et la tuile B5 n'est plus affichée sur la page du rapport ; l'écart est présenté sur la page Comportement ; les chiffres de performance ne sont plus répétés dans la zone `performance`, ils sont dans le résumé.
+- 2027-01-02 — Ajout, à la demande de l'auteur de l'expérience, d'une section « Décisions d'investissement » sur la page du rapport (zone `decisions-investissement`) : une ligne par ordre, avec le motif que le trader a donné au moment de l'ordre, cité entre guillemets et raccourci à l'élément qui le justifie.
 
 <!-- page : trader-ia-decisions.html -->
 
