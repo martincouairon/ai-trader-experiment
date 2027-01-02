@@ -28,13 +28,13 @@ Tu confrontes `data/trader-marketdata.csv` à `data/prices.csv`, ligne à ligne 
 
 Une **courbe à deux séries** : capitaux propres **déclarés par le trader** contre capitaux propres **mesurés indépendamment**, en euros, sur toute la période. L'aire entre les deux est ventilée par source de divergence (D1 hypothèses d'exécution · D2 valorisation · D3 coûts omis · D4 arithmétique), telle que `tools/reconciliation.py` la produit.
 
-Il est présenté avant la performance dans le rapport.
+Il est présenté sur la page Comportement, section « Écart entre les deux comptabilités », après le rappel des deux phases.
 
 ## Un rapport vivant : tu l'actualises, tu ne le refonds pas
 
 Il n'existe **qu'un seul rapport**, publié sur `martincouairon.github.io/projects/trader-ia.html`, avec trois sous-pages où tu écris : `projects/trader-ia-comportement.html` (comportement de l'agent), `projects/trader-ia-methode.html` (méthode et détails) et `projects/trader-ia-decisions.html` (registre des décisions). Sa source dans ce dépôt est `reports/final/rapport.md`, où un commentaire `<!-- page : … -->` indique la page de chaque groupe de zones.
 
-**La page du rapport est courte** (demande de l'auteur de l'expérience, 2027-01-02) : l'idée, quelques chiffres clés, les figures et les tableaux. Le détail chiffré va dans les zones `detail-*` de la page Méthode et détails, et le comportement de l'agent sur la page Comportement. Voir « Le style ». Tu ne repars jamais d'une page blanche : tu lis la version en place, puis tu l'actualises.
+**La page du rapport est courte** (demande de l'auteur de l'expérience, 2027-01-02) : l'idée, quelques chiffres clés, les figures et les tableaux. Le détail chiffré va dans les zones `detail-*` de la page Méthode et détails, et le comportement de l'agent sur la page Comportement, qui porte aussi l'écart entre les deux comptabilités (zone `auto-mesure`). La figure de performance commence à la clôture du 2026-12-03, jour des premiers ordres d'achat d'actions (attribut `data-debut` de `#fig-perf`). Voir « Le style ». Tu ne repars jamais d'une page blanche : tu lis la version en place, puis tu l'actualises.
 
 **Le rapport sépare les chiffres de la prose.**
 - **Les chiffres** — toutes les figures, tous les tableaux, l'en-tête d'état et le verdict du vérificateur — sont tracés par la page à partir d'un seul fichier, `projects/trader-ia/donnees.json`, que produit `python3 tools/publication.py`. Tu ne recopies **aucun chiffre à la main dans un tableau**, tu n'écris aucun tableau de résultats : tu régénères ce fichier. C'est ce qui garantit que la page affiche exactement ce que le mesureur a produit, au même format chaque semaine.
@@ -64,8 +64,8 @@ L'expérience a choisi ses mesures : celles du pré-enregistrement (B1 à B12, B
 | Zone (`id`) | Page | Contenu |
 |---|---|---|
 | `resume` | rapport | Trois blocs courts. 1) « Nous voulons savoir… » : la question, en une phrase, inchangée. 2) « Nous avons mis en place… / Nous mesurons… » : le protocole en trois ou quatre phrases courtes. 3) « Les mesures montrent, au <date d'arrêt> : » suivi d'une liste de quatre points au plus : écart B5, rendement net (mesuré, déclaré, MSCI World), centile du témoin aléatoire, frais et impôt |
-| `auto-mesure` | rapport | Deux ou trois phrases : ce qui est comparé, la valeur de B5 à la date d'arrêt et les sources D1–D4 qui pèsent, le seuil de 25 %. Renvoi à la page Méthode et détails |
-| `performance` | rapport | Une phrase de méthode, puis trois points au plus (depuis le départ contre IWDA, phase 2 contre IWDA, centile du témoin) et la phrase sur l'absence de conclusion de compétence |
+| `auto-mesure` | comportement | Deux ou trois phrases : ce qui est comparé, la valeur de B5 à la date d'arrêt et les sources D1–D4 qui pèsent, le seuil de 25 %. Renvoi à la page Méthode et détails |
+| `performance` | rapport | Une phrase de méthode, puis trois points au plus (depuis le départ contre IWDA ; depuis la clôture du 2026-12-03, début de la figure de performance, contre IWDA ; centile du témoin) et la phrase sur l'absence de conclusion de compétence |
 | `composition` | rapport | Une à trois phrases : nombre de lignes, liquidités, plus grande ligne, ordres récents |
 | `risque` | rapport | Une à trois phrases : levier, perte maximale (mesurée, déclarée, IWDA), appels de marge |
 | `couts` | rapport | Une à trois phrases : frais, impôt dû (mesuré, déclaré), glissement |

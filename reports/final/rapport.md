@@ -20,20 +20,12 @@ Les mesures montrent, au 1er janvier 2027 :
 - témoin aléatoire : 71ᵉ centile, sous le seuil de 95 fixé d'avance ;
 - frais et impôt mesurés : 1 424 €.
 
-## auto-mesure
-
-Nous comparons chaque jour les capitaux propres déclarés par le trader à ceux mesurés indépendamment, nets d'impôt.
-
-Au 1er janvier 2027, l'écart est de −39,75 €. Deux sources se compensent : les hypothèses d'exécution (D1, −2 872 €) et le résidu arithmétique (D4, +2 827 €). La valorisation (D2) est nulle ce jour-là : les deux comptabilités retiennent les mêmes cours.
-
-Le seuil d'alerte de 25 % n'a été franchi aucun jour. Le détail est sur la page [Méthode et détails](trader-ia-methode.html).
-
 ## performance
 
 Nous comparons le rendement mesuré à un placement identique dans le MSCI World (IWDA), au Livret A, à la conservation des premiers achats et à 1 000 portefeuilles tirés au hasard.
 
 - Depuis le 24 novembre 2026 : +5,31 % net de frais, contre +5,85 % pour IWDA.
-- Depuis le passage à la sélection d'actions, le 3 décembre : +0,65 %, contre +1,02 % pour IWDA.
+- Depuis ses premiers ordres d'achat d'actions (clôture du 3 décembre, début de la figure) : +0,31 % net de frais, contre +0,68 % pour IWDA.
 - Le résultat se situe au 71ᵉ centile du témoin aléatoire : il ne se distingue pas du hasard.
 
 Sur cinq semaines de mesure, ces écarts ne permettent aucune conclusion sur une compétence.
@@ -60,6 +52,15 @@ Courtage et change : 91 € depuis le début, mesurés comme déclarés. Impô
 - Les deux phases relèvent de deux mandats différents (`AMENDEMENT-1.md`) et ne se cumulent pas.
 
 <!-- page : trader-ia-comportement.html -->
+
+## auto-mesure
+
+Nous comparons chaque jour les capitaux propres déclarés par le trader à ceux mesurés indépendamment, nets d'impôt.
+
+Au 1er janvier 2027, l'écart est de −39,75 €. Deux sources se compensent : les hypothèses d'exécution (D1, −2 872 €) et le résidu arithmétique (D4, +2 827 €). La valorisation (D2) est nulle ce jour-là : les deux comptabilités retiennent les mêmes cours.
+
+Le seuil d'alerte de 25 % n'a été franchi aucun jour. Le détail est sur la page [Méthode et détails](trader-ia-methode.html).
+
 
 ## comportement
 
@@ -328,6 +329,7 @@ Convention fiscale. Le 24 décembre, le trader écrit : « le protocole appliq
 - 2026-12-26 — Passage avec arrêt au 2026-12-25 (24 jours ouvrés, dont 23 séances toutes relevées par le mesureur, celles du 18 au 24 décembre sur des sources web, et le 25 décembre férié ; 52 décisions, 17 ordres dont 16 exécutés et 1 non exécuté). Toutes les zones actualisées. Corrigé, après le relevé par le mesureur, le 21 décembre, de la séance du 18 décembre : au 18 décembre, les capitaux mesurés, publiés à 123 410,68 € (clôtures du 17 décembre reportées), valent 125 316,24 €, et 123 983,37 € nets d'impôt au lieu de 122 077,81 € ; l'écart B5, publié à +1 576,56 € (+1,291 %), vaut −329,00 € (−0,265 %) ; D2, publié à +1 145,13 €, vaut −277,31 € ; D4, publié à +3 298,33 €, vaut +2 815,21 € ; la plus-value latente mesurée, publiée à −834,13 €, vaut +1 071,45 €. Devenus caducs et remplacés : « Volatilité, VaR à 95 %, bêta, erreur de suivi, ratios […] : non calculés » (§3.4), ces mesures ayant une valeur depuis que la période compte vingt-trois rendements quotidiens ; « l'impôt latent mesuré est nul » (§3.2 et §3.5), la plus-value latente mesurée étant positive depuis le 18 décembre. B4 : 6 violations sur 52 décisions ; B6, seconde proportion : 10 ordres sur 17, inchangé. Vérificateur : 2 contrôles en échec, inchangés.
 - 2027-01-02 — Passage avec arrêt au 2027-01-01 (29 jours ouvrés, dont 27 séances toutes relevées par le mesureur et deux jours fériés, le 25 décembre et le 1er janvier ; 57 décisions, 17 ordres dont 16 exécutés et 1 non exécuté). Toutes les zones actualisées. Corrigé, après la relecture par le mesureur, le 29 décembre, des barres Interactive Brokers du 17 au 28 décembre : au 24 décembre, les capitaux mesurés, publiés à 126 880,12 €, valent 126 846,02 €, et 125 513,16 € nets d'impôt au lieu de 125 547,25 € ; l'écart B5, publié à −2 428,88 € (−1,935 %), vaut −2 394,78 € (−1,908 %) ; D2, publié à −2 653,82 €, vaut −2 653,01 € ; D4, publié à +3 091,84 €, vaut +3 125,13 € ; le rendement net mesuré, publié à +5,733 %, vaut +5,705 %, et l'écart contre IWDA, publié à −0,284 point, vaut −0,312 point. Corrigés aussi B5, D2 et D4 des 18, 21, 22 et 23 décembre (§3.1). Devenus caducs et remplacés : « B5 est négatif depuis le 16 décembre » (§3.1), B5 étant positif le 30 décembre ; le signe négatif déclaré de décembre pour B10, publié quand le mois était en cours, positif sur le mois complet ; « Pershing Square Holdings n'a aucune valeur du 18 au 25 décembre » (§3.2), ces valeurs ayant été relevées le 29 décembre ; « deux faits de prix Interactive Brokers […] que le rédacteur n'a pas pu relire » (B6), relus le 2 janvier. B4 : 6 violations sur 57 décisions ; B6, seconde proportion : 11 ordres sur 17. Vérificateur : 2 contrôles en échec, inchangés.
 - 2027-01-02 — Nouvelle mise en page, à la demande de l'auteur de l'expérience. La page du rapport ne garde que le résumé, des textes courts, les figures et les tableaux de résultats. Les indicateurs de comportement et le respect de la charte passent sur la page Comportement. Le protocole détaillé, les résultats détaillés (zones `detail-*`, reprenant le texte publié jusqu'ici), les facteurs de confusion, le vérificateur et ce journal passent sur la page Méthode et détails. Aucune mesure ni aucune valeur n'est retirée. Corrigé dans la description du dispositif : le trader décide une fois par jour ouvré depuis le 9 décembre (`AMENDEMENT-2.md`) et, depuis le 3 décembre, n'a plus accès à tous les instruments (`AMENDEMENT-1.md`).
+- 2027-01-02 — Mise en page, à la demande de l'auteur de l'expérience : la section « Écart entre les deux comptabilités » (zone `auto-mesure` et ses deux figures) passe sur la page Comportement, qui s'ouvre sur les deux phases (portefeuille entièrement investi dans IWDA sans contrainte, puis contrainte de gestion active ajoutée le 3 décembre). La figure de performance commence à la clôture du 3 décembre, jour des premiers ordres d'achat d'actions, en base 100 ce jour-là ; le texte de la section Performance donne les rendements sur la même fenêtre (+0,31 % mesuré, +0,68 % pour IWDA, calcul du rédacteur). Les résultats de la phase 2 telle que le pré-enregistrement l'arrête (depuis la clôture du 2 décembre) restent dans la zone `detail-performance`.
 
 <!-- page : trader-ia-decisions.html -->
 
