@@ -312,6 +312,62 @@ def b10(R, equity, ledger):
     return out
 
 
+
+# ------------------------------------------------------------------ timing (exploratoire)
+# La « poche investie » est la valeur des positions (equity.csv:valeur_positions_eur). Ses flux sont les
+# exécutions (fills.csv:montant_eur, achat +, vente −), comptés en début de séance. Le rendement pondéré
+# par le temps (TWR) neutralise le moment et le montant des flux ; le rendement pondéré par les capitaux
+# (MWR, taux interne) en tient compte. MWR − TWR > 0 : plus de capital était investi pendant les périodes
+# favorables à la poche. Le portefeuille entier n'a aucun flux externe : son TWR et son MWR sont égaux.
+DEBUT_ACTIONS = "2026-12-03"   # clôture du jour des premiers ordres d'achat d'actions (début de la figure de performance)
+
+
+def poche_flux(equity, fills):
+    V = {e["date"]: f(e.get("valeur_positions_eur"), 0.0) for e in equity}
+    F = {}
+    for x in fills:
+        if x.get("statut") != "execute" or not x.get("date_execution"):
+            continue
+        m = f(x.get("montant_eur"), 0.0) * (1 if x.get("sens_economique") == "achat" else -1)
+        F[x["date_execution"]] = F.get(x["date_execution"], 0.0) + m
+    return V, F
+
+
+def poche_twr(V, F, dates, t0, t):
+    if t0 not in V or t not in V or t <= t0:
+        return None
+    g, prec = 1.0, V[t0]
+    for d in dates:
+        if t0 < d <= t:
+            base = prec + F.get(d, 0.0)
+            if base > 0:
+                g *= V[d] / base
+            prec = V[d]
+    return 100 * (g - 1)
+
+
+def poche_mwr(V, F, t0, t):
+    if t0 not in V or t not in V or t <= t0:
+        return None
+    j = lambda s: date.fromisoformat(s)
+    T = (j(t) - j(t0)).days
+    flux = [(0, V[t0])] + [((j(d) - j(t0)).days, a) for d, a in F.items() if t0 < d <= t]
+    if T <= 0 or not any(a for _, a in flux):
+        return None
+    def vna(i):
+        return sum(a * (1 + i) ** (T - k) for k, a in flux) - V[t]
+    bas, haut = -0.05, 0.05
+    if vna(bas) * vna(haut) > 0:
+        return None
+    for _ in range(200):
+        mil = (bas + haut) / 2
+        if (vna(mil) > 0) == (vna(haut) > 0):
+            haut = mil
+        else:
+            bas = mil
+    return 100 * ((1 + (bas + haut) / 2) ** T - 1)
+
+
 def catalogue(R, D, equity, fills, ledger, prix_rows, decisions_rows):
     s = D["series"]
     dates = s["dates"]
@@ -394,6 +450,23 @@ def catalogue(R, D, equity, fills, ledger, prix_rows, decisions_rows):
     ajouter("temoin_centile", "Rendement", "Centile atteint face au témoin aléatoire", P, "pct",
             "Part des 1 000 portefeuilles témoins — mêmes titres, mêmes montants, même nombre d'opérations, dates tirées au hasard — dont la valeur finale est inférieure aux capitaux mesurés du trader. Au-delà de 95, le résultat se distingue du hasard au sens du §2.",
             "metrics-comportement.csv : temoin_centile_trader = 100 × #{tirages < equity.csv:capitaux_propres_eur} / 1 000", vh, dh)
+
+    # ---- timing (exploratoire)
+    V, F = poche_flux(equity, fills)
+    for suffixe, t0, fenetre in (("", DEBUT, "depuis le départ (24 novembre 2026)"),
+                                 ("_actions", DEBUT_ACTIONS, "depuis la clôture du 3 décembre 2026, jour des premiers ordres d'achat d'actions")):
+        tw = [r2(poche_twr(V, F, dates, t0, d), 3) if d > t0 else None for d in dates]
+        mw = [r2(poche_mwr(V, F, t0, d), 3) if d > t0 else None for d in dates]
+        ef = [r2(b - a, 3) if a is not None and b is not None else None for a, b in zip(tw, mw)]
+        ajouter("twr_poche" + suffixe, "Timing", "Rendement hors timing de la poche investie, " + fenetre, X, "pct",
+                "Rendement des titres détenus, pondéré par le temps : il ne dépend ni du moment ni du montant des achats et des ventes. Frais non compris.",
+                "Π (equity.csv:valeur_positions_eur[t] / (valeur_positions_eur[t−1] + flux[t])) − 1, flux[t] = Σ fills.csv:montant_eur exécutés le jour t (achat +, vente −), comptés en début de séance", tw)
+        ajouter("mwr_poche" + suffixe, "Timing", "Rendement avec timing de la poche investie, " + fenetre, X, "pct",
+                "Rendement des titres détenus, pondéré par les capitaux (taux interne) : il compte davantage les périodes où plus d'argent était investi. Frais non compris.",
+                "taux i tel que valeur_positions_eur[t0]·(1+i)^T + Σ flux[k]·(1+i)^(T−k) = valeur_positions_eur[T], jours calendaires ; résultat (1+i)^T − 1", mw)
+        ajouter("effet_timing" + suffixe, "Timing", "Effet du timing, " + fenetre, X, "pct",
+                "Rendement avec timing moins rendement hors timing, en points. Positif : le trader avait plus de capital investi pendant les périodes où ses titres ont monté.",
+                "mwr_poche" + suffixe + " − twr_poche" + suffixe, ef)
 
     # ---- risque et rendement ajusté (séries expansives)
     ref = s["iwda"]

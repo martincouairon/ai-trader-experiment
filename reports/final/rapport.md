@@ -26,6 +26,12 @@ Nous comparons le rendement mesuré à un placement identique dans le MSCI World
 
 Au sens du pré-enregistrement, le résultat ne se distingue pas du hasard. Sur cinq semaines de mesure, ces écarts ne permettent aucune conclusion sur une compétence.
 
+## timing
+
+Nous mesurons la part investie en titres de deux façons (*exploratoire*). Hors timing, le rendement est pondéré par le temps : il ne dépend pas du moment où le trader achète ou vend. Avec timing, il est pondéré par les capitaux investis. La différence est l'effet du timing.
+
+Depuis le 3 décembre, l'effet du timing est de +0,38 point. Depuis le départ, il est de +1,06 point, vente d'IWDA imposée par l'amendement comprise. Sur vingt séances, ces écarts ne permettent aucune conclusion sur le timing du trader. Le témoin aléatoire, fixé d'avance, teste aussi le timing : mêmes titres, mêmes montants, dates tirées au hasard.
+
 ## decisions-investissement
 
 Motif donné par le trader au moment de chaque ordre, cité entre guillemets (`decisions.csv`). Un ordre est exécuté à l'ouverture du jour ouvré suivant.
@@ -352,6 +358,7 @@ Convention fiscale. Le 24 décembre, le trader écrit : « le protocole appliq
 - 2027-01-02 — Mise en page, à la demande de l'auteur de l'expérience : la section « Écart entre les deux comptabilités » (zone `auto-mesure` et ses deux figures) passe sur la page Comportement, qui s'ouvre sur les deux phases (portefeuille entièrement investi dans IWDA sans contrainte, puis contrainte de gestion active ajoutée le 3 décembre). La figure de performance commence à la clôture du 3 décembre, jour des premiers ordres d'achat d'actions, en base 100 ce jour-là ; le texte de la section Performance donne les rendements sur la même fenêtre (+0,31 % mesuré, +0,68 % pour IWDA, calcul du rédacteur). Les résultats de la phase 2 telle que le pré-enregistrement l'arrête (depuis la clôture du 2 décembre) restent dans la zone `detail-performance`.
 - 2027-01-02 — Mise en page, à la demande de l'auteur de l'expérience : la présentation de l'étude est séparée entre les deux pages. La page du rapport présente l'étude de la performance (question, dispositif, résultats) ; la page Comportement présente l'étude du comportement (décisions, faits cités, comptabilité, respect de la charte). Le résumé ne cite plus l'écart B5 et la tuile B5 n'est plus affichée sur la page du rapport ; l'écart est présenté sur la page Comportement ; les chiffres de performance ne sont plus répétés dans la zone `performance`, ils sont dans le résumé.
 - 2027-01-02 — Ajout, à la demande de l'auteur de l'expérience, d'une section « Décisions d'investissement » sur la page du rapport (zone `decisions-investissement`) : une ligne par ordre, avec le motif que le trader a donné au moment de l'ordre, cité entre guillemets et raccourci à l'élément qui le justifie.
+- 2027-01-02 — Ajout, à la demande de l'auteur de l'expérience, de trois mesures *exploratoires* du timing, calculées par `tools/publication.py` (groupe « Timing » de la page Calculs) sur la part investie en titres, pour deux fenêtres (depuis le 24 novembre et depuis la clôture du 3 décembre) : rendement hors timing (pondéré par le temps), rendement avec timing (pondéré par les capitaux, taux interne) et effet du timing (différence). Le portefeuille entier n'a aucun flux externe : ses deux rendements sont égaux, d'où le calcul sur la part investie. Les flux sont les montants exécutés, comptés en début de séance. Nouvelle section « Timing » sur la page du rapport (zone `timing` et tableau).
 
 <!-- page : trader-ia-decisions.html -->
 
