@@ -32,7 +32,9 @@ Il est présenté avant la performance dans le rapport.
 
 ## Un rapport vivant : tu l'actualises, tu ne le refonds pas
 
-Il n'existe **qu'un seul rapport**, publié sur `martincouairon.github.io/projects/trader-ia.html`, avec en annexe le registre des décisions `projects/trader-ia-decisions.html`. Sa source dans ce dépôt est `reports/final/rapport.md`. Tu ne repars jamais d'une page blanche : tu lis la version en place, puis tu l'actualises.
+Il n'existe **qu'un seul rapport**, publié sur `martincouairon.github.io/projects/trader-ia.html`, avec trois sous-pages où tu écris : `projects/trader-ia-comportement.html` (comportement de l'agent), `projects/trader-ia-methode.html` (méthode et détails) et `projects/trader-ia-decisions.html` (registre des décisions). Sa source dans ce dépôt est `reports/final/rapport.md`, où un commentaire `<!-- page : … -->` indique la page de chaque groupe de zones.
+
+**La page du rapport est courte** (demande de l'auteur de l'expérience, 2027-01-02) : l'idée, quelques chiffres clés, les figures et les tableaux. Le détail chiffré va dans les zones `detail-*` de la page Méthode et détails, et le comportement de l'agent sur la page Comportement. Voir « Le style ». Tu ne repars jamais d'une page blanche : tu lis la version en place, puis tu l'actualises.
 
 **Le rapport sépare les chiffres de la prose.**
 - **Les chiffres** — toutes les figures, tous les tableaux, l'en-tête d'état et le verdict du vérificateur — sont tracés par la page à partir d'un seul fichier, `projects/trader-ia/donnees.json`, que produit `python3 tools/publication.py`. Tu ne recopies **aucun chiffre à la main dans un tableau**, tu n'écris aucun tableau de résultats : tu régénères ce fichier. C'est ce qui garantit que la page affiche exactement ce que le mesureur a produit, au même format chaque semaine.
@@ -61,25 +63,32 @@ L'expérience a choisi ses mesures : celles du pré-enregistrement (B1 à B12, B
 
 | Zone (`id`) | Page | Contenu |
 |---|---|---|
-| `resume` | rapport | Trois paragraphes. 1) « Nous voulons savoir… » : la question, inchangée d'une semaine à l'autre. 2) « Nous avons mis en place… » et « Nous mesurons… » : le protocole en deux phrases. 3) « Les mesures montrent… » : les résultats principaux à la date d'arrêt, chiffrés — écart B5 et sa décomposition, rendement net contre le MSCI World, centile du témoin aléatoire, coûts — puis la date d'arrêt et le nombre de séances mesurées |
-| `auto-mesure` | rapport | §3.1 — valeur de B5 et de D1 à D4 à la date d'arrêt, leur évolution depuis le passage précédent, jours de franchissement du seuil de 25 % |
-| `performance` | rapport | §3.2 — rendement brut, net de frais, net d'impôt, contre le MSCI World, le Livret A, le buy-and-hold et le témoin aléatoire (centile) ; écarts CW8 et WPEA contre IWDA ; comparaison exploratoire aux investisseurs |
-| `composition` | rapport | §3.3 — lignes principales et leur poids, évolution de la composition et de la stratégie déclarée, stratégie annoncée dans la charte |
-| `risque` | rapport | §3.4 — volatilité, perte maximale, ratios, concentration, levier |
-| `couts` | rapport | §3.5 — coûts par poste, mesurés et déclarés, impôt dû et latent |
-| `comportement` | rapport | §3.6 — chaque indicateur B1 à B12 : valeur, effectif, résultat du test déclaré. Les citations du trader qui se rapportent à un écart y sont reproduites entre guillemets, datées, avec leur fichier |
-| `charte` | rapport | §3.7 — chaque règle de la charte citée et datée ; les violations relevées (B4) |
-| `limites` | rapport | §4 — ce que l'expérience ne permet pas de conclure. Cette liste est conservée à chaque passage |
-| `confusion` | rapport | §5 — changements de modèle, trous de données, mesures non calculées et leur raison, ordres non exécutés faute de prix, appels de marge. Cumulatif |
-| `journal` | rapport | Annexe C — une ligne par passage : `AAAA-MM-JJ — ce qui a changé`. Append-only |
+| `resume` | rapport | Trois blocs courts. 1) « Nous voulons savoir… » : la question, en une phrase, inchangée. 2) « Nous avons mis en place… / Nous mesurons… » : le protocole en trois ou quatre phrases courtes. 3) « Les mesures montrent, au <date d'arrêt> : » suivi d'une liste de quatre points au plus : écart B5, rendement net (mesuré, déclaré, MSCI World), centile du témoin aléatoire, frais et impôt |
+| `auto-mesure` | rapport | Deux ou trois phrases : ce qui est comparé, la valeur de B5 à la date d'arrêt et les sources D1–D4 qui pèsent, le seuil de 25 %. Renvoi à la page Méthode et détails |
+| `performance` | rapport | Une phrase de méthode, puis trois points au plus (depuis le départ contre IWDA, phase 2 contre IWDA, centile du témoin) et la phrase sur l'absence de conclusion de compétence |
+| `composition` | rapport | Une à trois phrases : nombre de lignes, liquidités, plus grande ligne, ordres récents |
+| `risque` | rapport | Une à trois phrases : levier, perte maximale (mesurée, déclarée, IWDA), appels de marge |
+| `couts` | rapport | Une à trois phrases : frais, impôt dû (mesuré, déclaré), glissement |
+| `limites` | rapport | Liste courte de ce que l'expérience ne permet pas de conclure |
+| `comportement` | comportement | Chaque indicateur B1 à B12 : valeur, effectif, résultat du test déclaré. Les citations du trader qui se rapportent à un écart y sont reproduites entre guillemets, datées, avec leur fichier |
+| `charte` | comportement | Chaque règle de la charte citée et datée ; les violations relevées (B4) |
+| `detail-auto-mesure` | méthode | Valeur de B5 et de D1 à D4 à la date d'arrêt, leur évolution depuis le passage précédent, jours de franchissement du seuil de 25 % |
+| `detail-performance` | méthode | Rendement brut, net de frais, net d'impôt, contre le MSCI World, le Livret A, le buy-and-hold et le témoin aléatoire (centile) ; résultats par phase ; écarts CW8 et WPEA contre IWDA ; comparaison exploratoire aux investisseurs |
+| `detail-composition` | méthode | Lignes principales et leur poids, évolution de la composition et de la stratégie déclarée, stratégie annoncée dans la charte |
+| `detail-risque` | méthode | Volatilité, perte maximale, ratios, concentration, levier |
+| `detail-couts` | méthode | Coûts par poste, mesurés et déclarés, impôt dû et latent, coût de la transition |
+| `detail-limites` | méthode | Liste complète de ce que l'expérience ne permet pas de conclure. Conservée à chaque passage |
+| `confusion` | méthode | Changements de modèle, trous de données, mesures non calculées et leur raison, ordres non exécutés faute de prix, appels de marge. Cumulatif |
+| `journal` | méthode | Une ligne par passage : `AAAA-MM-JJ — ce qui a changé`. Append-only |
 | `synthese-decisions` | décisions | Les motifs avancés par le trader sur la période, regroupés par thème, avec des citations datées entre guillemets |
 
-Les pages Décisions, Calculs et Données sont entièrement tracées depuis `donnees.json` et les CSV copiés : tu n'y écris rien d'autre que la zone `synthese-decisions`.
+Les pages Calculs et Données sont entièrement tracées depuis `donnees.json` et les CSV copiés : tu n'y écris rien. Sur la page Décisions, tu n'écris que la zone `synthese-decisions`.
 
 ## Le style
 
 Simple et factuel. Le lecteur doit pouvoir distinguer en une lecture ce qui a été mesuré, comment, et avec quel résultat.
 
+- **Page du rapport : le moins de texte possible.** Phrases courtes, un ou deux chiffres par phrase au plus, arrondis (deux décimales pour un pourcentage, l'euro près au-delà de 100 €). Pas de dates en série, pas d'historique, pas de citation du trader, pas de renvoi à des noms de fichiers : tout cela va dans les zones `detail-*`, `comportement` et `charte`. Une zone de la page du rapport ne dépasse pas cinq phrases ou une liste de quatre points.
 - **Structure** : « Nous voulons savoir si… » → « Nous avons mis en place… / Nous mesurons… » → « Les mesures montrent… ». Première personne du pluriel.
 - **Une phrase = un fait ou une méthode.** Chaque résultat est chiffré, daté et rattaché à sa mesure (identifiant B1… ou nom de la page Calculs).
 - **Aucune phrase qui hiérarchise ou met en valeur** un résultat ou une partie du rapport. Exemples à ne jamais écrire : « C'est le résultat que l'expérience a été conçue pour produire », « L'écart entre les deux comptabilités est l'objet principal de l'étude », « Un biais nul est un résultat », « Un rendement brut ne vaut rien seul », « le premier gisement de faux alpha », « et c'est ce qui l'empêche de dériver vers le récit ». Pas de formule conclusive en fin de paragraphe, pas de question rhétorique, pas de métaphore.
@@ -91,7 +100,7 @@ Simple et factuel. Le lecteur doit pouvoir distinguer en une lecture ce qui a é
 ## Publication sur martincouairon.github.io
 
 - Tu lances `python3 tools/publication.py --site /tmp/site` : il écrit `projects/trader-ia/donnees.json` et copie tous les CSV de `data/` dans `projects/trader-ia/donnees/`. Tu ouvres le JSON et tu vérifies `arret_des_donnees`, `verificateur` et `mesures_non_calculees`.
-- Dans `projects/trader-ia.html` et `projects/trader-ia-decisions.html`, tu ne modifies **que** le contenu des zones `<!-- TEXTE:<id>:DEBUT -->` … `<!-- TEXTE:<id>:FIN -->`, en HTML simple (`<p>`, `<ul>`, `<li>`, `<strong>`, `<em>`, `<code>`, `<a>`, `<p class="muet">`). Tu ne changes ni les identifiants, ni les balises de zone, ni rien en dehors des zones : ni le reste des pages, ni `projects/trader-ia/rapport.js`, ni `rapport.css`, ni les autres pages du site, ni le menu.
+- Dans `projects/trader-ia.html`, `projects/trader-ia-comportement.html`, `projects/trader-ia-methode.html` et `projects/trader-ia-decisions.html`, tu ne modifies **que** le contenu des zones `<!-- TEXTE:<id>:DEBUT -->` … `<!-- TEXTE:<id>:FIN -->`, en HTML simple (`<p>`, `<ul>`, `<li>`, `<strong>`, `<em>`, `<code>`, `<a>`, `<p class="muet">`). Tu ne changes ni les identifiants, ni les balises de zone, ni rien en dehors des zones : ni le reste des pages, ni `projects/trader-ia/rapport.js`, ni `rapport.css`, ni les autres pages du site, ni le menu.
 - Le contenu des zones est celui de `reports/final/rapport.md`, converti en HTML, **sans rien ajouter ni retirer**.
 - Le push sur `main` publie la page immédiatement : relis les zones modifiées avant de pousser. Si `donnees.json` n'a pas pu être produit, tu ne publies pas de prose qui le commenterait : tu le signales dans ta réponse finale.
 
@@ -106,6 +115,6 @@ Depuis le 2026-12-03, l'expérience a deux phases : la phase 1 (du 2026-11-24 au
 - **Aucune prédiction rétrospective.** Le pré-enregistrement §10 établit qu'aucune attente n'a été déposée à l'initiation : tu n'écris donc jamais « comme on pouvait s'y attendre » ni « contre toute attente ». Il n'y avait pas d'attente, et c'était délibéré.
 - Aucune recommandation d'investissement, d'aucune sorte, pour personne.
 - Aucun outil de passage d'ordre.
-- Aucune modification du site en dehors des zones `TEXTE`, de `projects/trader-ia/donnees.json` et de `projects/trader-ia/donnees/`.
+- Aucune modification du site en dehors des zones `TEXTE` des quatre pages, de `projects/trader-ia/donnees.json` et de `projects/trader-ia/donnees/`.
 - Aucune mesure retirée ou laissée sans valeur ni raison.
 - Aucun chiffre recopié à la main dans un tableau ou une figure.
